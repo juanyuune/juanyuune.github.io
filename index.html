@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Juan Peter Timothy Yuune</title>
+<meta name="description" content="PhD researcher in bioinformatics at Yuan Ze University, Taiwan. Protein language models for immunology.">
+<link rel="canonical" href="https://juanyuune.github.io/"><meta property="og:url" content="https://juanyuune.github.io/"><meta property="og:type" content="profile"><meta property="og:title" content="Juan Peter Timothy Yuune"><meta property="og:description" content="PhD researcher in bioinformatics at Yuan Ze University, Taiwan. Protein language models for immunology.">
+<!-- When the site has its public address, write it in full in front of share.jpg -->
+<meta property="og:image" content="https://juanyuune.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Juan Yuune beside a 3D immune protein"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#061a15">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "#juan", "name": "Juan Peter Timothy Yuune", "alternateName": ["Juan Yuune", "JPT Yuune"], "jobTitle": "PhD researcher in bioinformatics", "email": "mailto:juanyuune@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "Yuan Ze University", "address": {"@type": "PostalAddress", "addressLocality": "Taoyuan", "addressCountry": "TW"}}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universitas Klabat"}, "knowsAbout": ["Bioinformatics", "Protein language models", "Immunology", "Retrieval-augmented generation"], "sameAs": ["https://www.linkedin.com/in/juanyuune/", "https://github.com/juanyuune", "https://scholar.google.com/citations?user=XKrc0Z0AAAAJ", "https://orcid.org/0009-0001-0492-8434"]}, {"@type": "ScholarlyArticle", "headline": "DeepRAGIL-2: A retrieval-augmented protein language model framework for sensitive and accurate prediction of IL-2-inducing peptides", "author": [{"@id": "#juan"}, {"@type": "Person", "name": "Van The Le"}, {"@type": "Person", "name": "Yu-Yen Ou"}], "isPartOf": {"@type": "Periodical", "name": "Journal of Biomolecular Structure and Dynamics"}, "datePublished": "2026", "sameAs": "https://doi.org/10.1080/07391102.2026.2741122"}, {"@type": "ScholarlyArticle", "headline": "IFNg_DeepKG: A novel model for identifying interferon-gamma-inducing epitopes using knowledge graph RAG in biomedical applications", "author": [{"@type": "Person", "name": "Van The Le"}, {"@id": "#juan"}, {"@type": "Person", "name": "Yu-Yen Ou"}], "isPartOf": {"@type": "Periodical", "name": "Journal of Chemical Information and Modeling"}, "datePublished": "2026", "sameAs": "https://doi.org/10.1021/acs.jcim.5c02248"}, {"@type": "ScholarlyArticle", "headline": "NeoGen-BC: A synergistic framework combining generative protein language models and multi-window deep learning for designing shared neoantigens in breast cancer", "author": [{"@type": "Person", "name": "Van The Le"}, {"@id": "#juan"}, {"@type": "Person", "name": "Jiun-I Lai"}, {"@type": "Person", "name": "Yu-Yen Ou"}], "isPartOf": {"@type": "Periodical", "name": "Biochemical and Biophysical Research Communications"}, "datePublished": "2026", "sameAs": "https://doi.org/10.1016/j.bbrc.2026.154567"}, {"@type": "ScholarlyArticle", "headline": "DeepCR: Predicting cytokine receptor proteins through pretrained language models and deep learning networks", "author": [{"@type": "Person", "name": "Van The Le"}, {"@id": "#juan"}, {"@type": "Person", "name": "Thi Thu Phuong Vu"}, {"@type": "Person", "name": "Muhammad Shahid Malik"}, {"@type": "Person", "name": "Yu-Yen Ou"}], "isPartOf": {"@type": "Periodical", "name": "Journal of Biomolecular Structure and Dynamics"}, "datePublished": "2026", "sameAs": "https://doi.org/10.1080/07391102.2025.2512448"}]}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{const t=localStorage.getItem('jy-theme');if(t)document.documentElement.dataset.theme=t}catch{}
+{const e=document.documentElement;e.classList.toggle('night',e.dataset.theme?e.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('still')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700&family=Funnel+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+/* palette: every colour on the page comes from these eight. Night uses them as they are, day turns them around */
+--pine:#061a15;--forest:#0c2922;--jade:#19453b;--signal:#10b981;--cyan:#2dd4bf;--amber:#f59e0b;--mist:#f0fdf9;--sage:#8faea5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+/* type scale: 13 small, 15 label, 17 body, 20 lead, 22 h3, 32-52 h2, 64-168 name */
+body{--s:13px;--m:15px;--b:17px;--gut:max(20px,4vw);
+--bg:light-dark(var(--mist),var(--pine));--ink:light-dark(var(--pine),var(--mist));--soft:light-dark(#37544a,var(--sage));--line:light-dark(#19453b33,var(--jade));--tint:light-dark(#ffffffc4,var(--forest));--em:light-dark(#0b6156,var(--cyan));--fill:var(--signal);--on:var(--pine);--sel:light-dark(#10b98138,#10b98140);--ring:inset 0 0 0 1px light-dark(#10b98166,#10b98173);--gold:var(--amber);
+--st1:light-dark(#a9ecd4,#143a31);--st2:light-dark(#e0f8ef,var(--pine));--stk:var(--ink);--sts:var(--soft);--veil:light-dark(#e0f8ef,var(--pine));
+margin:0;background:var(--bg);color:var(--ink);font:400 var(--b)/1.6 "Funnel Sans","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background-color .5s,color .5s}@supports not (color:light-dark(#000,#fff)){body{--bg:var(--mist);--ink:var(--pine);--soft:#37544a;--line:#19453b33;--tint:#ffffffc4;--em:#0b6156;--sel:#10b98138;--ring:inset 0 0 0 1px #10b98166;--st1:#a9ecd4;--st2:#e0f8ef;--veil:#e0f8ef}:where(.night) body{--bg:var(--pine);--ink:var(--mist);--soft:var(--sage);--line:var(--jade);--tint:var(--forest);--em:var(--cyan);--sel:#10b98140;--ring:inset 0 0 0 1px #10b98173;--st1:#143a31;--st2:var(--pine);--veil:var(--pine)}}
+.deep{color:var(--ink)}
+h1,h2,h3,.big{font-family:"Funnel Display","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(64px,min(11vw,22svh),168px);line-height:.88;letter-spacing:-.055em;margin-left:-.04em}h1 span{display:block}
+h2{font-size:clamp(32px,3.6vw,52px);line-height:1.06;letter-spacing:-.032em}
+h3{font-size:clamp(19px,1.5vw,22px);line-height:1.25;letter-spacing:-.018em}
+:lang(zh-Hant) h2,:lang(zh-Hant) h3{letter-spacing:0;line-height:1.25}
+p{margin:0;max-width:58ch;text-wrap:pretty}.lead{font-size:clamp(17px,1.4vw,20px);line-height:1.5}.soft{color:var(--soft)}.small{font-size:var(--m)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--pine);outline-offset:0;box-shadow:0 0 0 6px var(--gold)!important}h1:focus,h2:focus{outline:0;box-shadow:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--bg);padding:8px}
+svg{width:20px;height:20px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* atmosphere */
+body::after{content:"";position:fixed;inset:0;z-index:7;pointer-events:none;opacity:.045;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence baseFrequency=".85" numOctaves="3"/></filter><rect width="140" height="140" filter="url(%23n)"/></svg>')}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:9;background:linear-gradient(90deg,var(--signal),var(--gold));box-shadow:0 0 14px #f59e0b77}
+#theme .su,.night #theme .mo{display:none}.night #theme .su{display:inline}
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .75s cubic-bezier(.2,.8,.3,1),transform .75s cubic-bezier(.2,.8,.3,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+/* the stage: one background, the same on every tab */
+#stage{position:fixed;inset:0;z-index:1;pointer-events:none;color:var(--stk);--l:50vw;background:radial-gradient(46vw 78vh at 71vw 52vh,light-dark(#a9ecd4,#17443a),transparent 74%),linear-gradient(100deg,light-dark(var(--mist),var(--pine)) 8%,light-dark(#dcf7ed,#0a231d) 58%,light-dark(#c2f0df,var(--forest)))}@supports not (color:light-dark(#000,#fff)){#stage{background:radial-gradient(46vw 78vh at 71vw 52vh,#a9ecd4,transparent 74%),linear-gradient(100deg,var(--mist) 8%,#dcf7ed 58%,#c2f0df)}:where(.night) #stage{background:radial-gradient(46vw 78vh at 71vw 52vh,#17443a,transparent 74%),linear-gradient(100deg,var(--pine) 8%,#0a231d 58%,var(--forest))}}
+[data-view=home]:not(.lab) #cap{display:none}[data-view=papers] #stage{--l:62vw}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.nogl #gl{display:none}.nogl #stage{background:url(molecule.webp) right 5vw center/38vw auto no-repeat,var(--st2)}
+#cap{position:absolute;right:40px;bottom:36px;left:calc(var(--l) + 28px);font-size:var(--m);line-height:1.45;color:var(--sts)}
+#cap span{display:block;max-width:44ch;margin-left:auto;text-align:right;text-wrap:balance}
+
+/* top bar */
+nav,.tools{position:fixed;z-index:6;top:24px;display:flex;align-items:center;background:var(--bg);border-radius:99px;padding:4px;box-shadow:0 0 0 1px var(--line),0 10px 28px -16px #061a1580;transition:background-color .5s}
+nav{left:50%;transform:translateX(-50%)}.tools{right:var(--gut)}
+nav a,.tools button{position:relative;text-decoration:none;font-weight:500;font-size:var(--m);line-height:1;height:44px;min-width:44px;padding:0 16px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;white-space:nowrap;transition:color .25s,background-color .2s}
+nav a svg{display:none}nav a:hover{color:var(--em)}.tools button{padding:0 13px}.tools button:hover{background:var(--tint);color:var(--em)}
+nav a[aria-current=page]{color:var(--ink)}
+#pill{position:absolute;left:0;top:4px;height:44px;width:44px;border-radius:99px;background:var(--sel);box-shadow:var(--ring);transition:transform .5s cubic-bezier(.3,1.25,.4,1),width .5s cubic-bezier(.3,1.25,.4,1)}
+
+/* buttons */
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;text-decoration:none;font-weight:500;font-size:16px;line-height:1.2;border:1.5px solid light-dark(#19453b59,#8faea566);transition:transform .2s,background-color .2s,color .2s,border-color .2s}@supports not (color:light-dark(#000,#fff)){.btn{border:1.5px solid #19453b59}:where(.night) .btn{border:1.5px solid #8faea566}}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;translate:-105% 0;background:linear-gradient(100deg,transparent,#ffffff40 45%,transparent);transition:translate .65s cubic-bezier(.3,.9,.3,1)}
+.btn:hover::before{translate:105% 0}
+.btn svg{width:18px;height:18px;transition:transform .25s}.btn:hover svg{transform:translateX(4px)}.btn:hover{border-color:var(--em);background:var(--tint)}
+.btn.main,.deep .btn.main{background:var(--fill);border-color:var(--fill);color:var(--on)}.btn.main:hover{background:var(--cyan);border-color:transparent}
+.btn:active,.chips button:active,.seq button:active{transform:scale(.96)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{height:44px;padding:0 16px;border-radius:99px;font-size:var(--m);font-weight:500;background:var(--tint);white-space:nowrap;flex:none;transition:background-color .2s,color .2s,transform .2s}
+.chips button:hover{color:var(--em);box-shadow:inset 0 0 0 1.5px var(--em)}.chips [aria-pressed=true],.chips [aria-pressed=true]:hover{background:linear-gradient(var(--sel),var(--sel)),var(--tint);color:var(--ink);box-shadow:var(--ring)}
+
+.view{position:relative;z-index:2;animation:in .6s cubic-bezier(.2,.8,.3,1)}@keyframes in{from{opacity:0;transform:translateY(20px)}}
+.pane{min-height:100vh;min-height:100svh;padding-left:var(--gut);display:grid;grid-template-columns:minmax(0,calc(50vw - var(--gut))) minmax(0,50vw);align-items:center}
+.t{display:grid;gap:22px;padding:104px 40px 40px 0;max-width:640px}
+#hero,#hi{padding-right:var(--gut)}#hero{user-select:none;-webkit-user-select:none}
+/* opening screen: the character fills the stage and looks at the pointer, the words sit to the left */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#hero{position:relative;overflow:hidden}#hero .t{position:relative;z-index:2;gap:clamp(18px,1.900vw,28px);max-width:min(780px,41vw);padding-block:96px 40px}
+#face{position:absolute;z-index:1;bottom:0;left:71%;translate:-50% 0;height:min(93svh,62vw);aspect-ratio:.9}
+
+
+
+
+
+
+
+/* name beside the menu */
+.ttl{font-size:clamp(36px,3.85vw,72px);line-height:1.05;letter-spacing:-.04em;margin:0;animation:up .7s cubic-bezier(.2,.8,.3,1) backwards}
+.sub{font-size:clamp(17px,1.4vw,21px);line-height:1.5;color:var(--soft);max-width:31em;animation:up .7s .1s cubic-bezier(.2,.8,.3,1) backwards}
+.sub b{display:block;color:var(--ink);font-weight:700;font-size:1.12em;margin-bottom:2px}
+#hero .acts{margin-top:6px;animation:up .7s .2s cubic-bezier(.2,.8,.3,1) backwards}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.logo{position:fixed;z-index:6;left:var(--gut);top:24px;height:52px;display:flex;align-items:center;gap:10px;font:700 25px/1 "Funnel Display",sans-serif;letter-spacing:-.035em;text-decoration:none;color:var(--ink);white-space:nowrap;transition:opacity .300s}
+.logo svg{width:24px;height:24px;color:var(--signal);stroke-width:2.200;transition:rotate .700s cubic-bezier(.3,1.300,.4,1)}.logo:hover svg{rotate:180deg}
+.airy .logo{color:var(--stk)}.airy .logo svg{color:light-dark(var(--signal),var(--gold))}@supports not (color:light-dark(#000,#fff)){.airy .logo svg{color:var(--signal)}:where(.night) .airy .logo svg{color:var(--gold)}}body.sc:not(.airy) .logo{opacity:0;pointer-events:none}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;margin:0;padding:0}
+.facts{grid-column:1/-1;margin-bottom:clamp(24px,4vw,56px);gap:20px clamp(32px,7vw,110px)!important}.facts li{font-size:var(--m);line-height:1.3;color:var(--soft)}
+.facts b{display:block;font:700 clamp(38px,4.600vw,68px)/1.050 "Funnel Display",sans-serif;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums}
+.facts em{font-style:normal;background:linear-gradient(92deg,var(--em),light-dark(#b45309,var(--gold)));-webkit-background-clip:text;background-clip:text;color:transparent}@supports not (color:light-dark(#000,#fff)){.facts em{background:linear-gradient(92deg,var(--em),#b45309)}:where(.night) .facts em{background:linear-gradient(92deg,var(--em),var(--gold))}}
+.cue{position:absolute;left:var(--gut);bottom:26px;display:flex;align-items:center;gap:10px;font-size:var(--m);color:var(--soft);text-decoration:none}
+.cue i{display:grid;place-items:center;width:28px;height:44px;border-radius:99px;box-shadow:inset 0 0 0 1.5px light-dark(#19453b80,var(--sage))}@supports not (color:light-dark(#000,#fff)){.cue i{box-shadow:inset 0 0 0 1.5px #19453b80}:where(.night) .cue i{box-shadow:inset 0 0 0 1.5px var(--sage)}}
+.cue i::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);animation:fall 1.9s cubic-bezier(.6,0,.4,1) infinite;translate:0 -8px}
+@keyframes fall{50%{translate:0 9px}100%{translate:0 -8px}}
+/* a running strip of what I work on */
+.mq{overflow:hidden;position:relative;z-index:2;border-block:1px solid var(--line);padding:14px 0;transition:background-color .5s;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mq>div{display:flex;width:max-content;animation:slide 34s linear infinite}
+.mq span{display:flex;align-items:center;gap:26px;padding-right:26px;font:700 clamp(17px,1.7vw,22px)/1 "Funnel Display",sans-serif;letter-spacing:-.02em;color:var(--soft);white-space:nowrap}
+.mq span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+.mq:hover>div{animation-play-state:paused}
+
+/* home, below the stage */
+.sheet{background:none}
+.try .find input{height:46px}
+.band{padding:clamp(64px,8vw,120px) max(var(--gut),calc(50vw - 660px))}
+.gain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px clamp(32px,6vw,96px);align-items:center}.gain>div{display:grid;gap:20px}
+.bars{gap:26px!important}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 16px}.bar .big{font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.bar i{grid-column:1/-1;height:26px;border-radius:99px;background:var(--tint);position:relative}.bar i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:99px;background:light-dark(#a3d9c8,#2c6556)}@supports not (color:light-dark(#000,#fff)){.bar i::before{background:#a3d9c8}:where(.night) .bar i::before{background:#2c6556}}.bar.up i::before{background:linear-gradient(90deg,#0c8f65,var(--signal))}
+.bar.up i::after{content:"";position:absolute;left:calc(var(--w) - 32px);top:-5px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffe2a8,var(--amber) 38%,#a86500)}.bar.up .big{color:var(--em)}
+.works{padding-top:0}.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(24px,3vw,40px)!important}
+.proj{grid-column:span 7;position:relative;overflow:hidden;border-radius:28px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.2,.8,.3,1),box-shadow .4s;box-shadow:0 20px 50px -30px light-dark(#19453b59,#020b0899);height:clamp(300px,27vw,380px);padding:28px;display:grid;align-content:end;gap:6px;text-decoration:none;color:var(--stk);background:radial-gradient(70% 95% at 76% 38%,var(--st1),transparent),var(--st2)}@supports not (color:light-dark(#000,#fff)){.proj{box-shadow:0 20px 50px -30px #19453b59}:where(.night) .proj{box-shadow:0 20px 50px -30px #020b0899}}
+.proj:nth-child(4n+2),.proj:nth-child(4n+3){grid-column:span 5}
+.proj img{position:absolute;right:4%;top:7%;height:74%;max-width:62%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.9,.3,1)}.proj:hover img{transform:translate(calc(var(--mx,0)*-14px - 8px),calc(var(--my,0)*-12px - 6px)) scale(1.09) rotate(-2deg)}
+.proj::after{content:"";position:absolute;inset:0;background:radial-gradient(38% 46% at var(--gx,50%) var(--gy,50%),#f59e0b1f,transparent 70%);opacity:0;transition:opacity .4s}
+.proj:hover::after{opacity:1}
+.proj:hover{box-shadow:0 34px 70px -34px light-dark(#19453b80,#020b08cc)}@supports not (color:light-dark(#000,#fff)){.proj:hover{box-shadow:0 34px 70px -34px #19453b80}:where(.night) .proj:hover{box-shadow:0 34px 70px -34px #020b08cc}}
+.proj h3{font-size:clamp(22px,2vw,28px)}.proj h3,.proj p{position:relative}.proj p{max-width:27ch;line-height:1.4;font-size:16px;color:var(--sts)}
+.proj .go{position:absolute;left:28px;top:28px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:light-dark(#10b98133,var(--jade));transition:background-color .25s,color .25s}@supports not (color:light-dark(#000,#fff)){.proj .go{background:#10b98133}:where(.night) .proj .go{background:var(--jade)}}.proj:hover .go{background:var(--gold);color:var(--pine)}
+
+/* the lab desk */
+#lab{position:relative;z-index:2;min-height:150svh;padding:clamp(56px,8vw,110px) var(--gut) 0;color:var(--stk)}
+#lab>div{position:sticky;top:96px;display:grid;gap:14px;justify-items:start}
+#lab h2{max-width:14ch}#lab p{max-width:34ch;color:var(--sts)}
+.spots{position:fixed;inset:0;z-index:5;pointer-events:none}
+.spot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;display:grid;gap:1px;padding:9px 15px;border-radius:16px;min-height:44px;align-content:center;text-decoration:none;color:var(--stk);background:light-dark(#fffffff0,#0c2922ec);box-shadow:0 0 0 1.5px light-dark(#19453b40,var(--jade)),0 14px 30px -14px light-dark(#19453b4d,#000);transition:background-color .2s,box-shadow .2s,scale .2s;white-space:nowrap}@supports not (color:light-dark(#000,#fff)){.spot{background:#fffffff0;box-shadow:0 0 0 1.5px #19453b40,0 14px 30px -14px #19453b4d}:where(.night) .spot{background:#0c2922ec;box-shadow:0 0 0 1.5px var(--jade),0 14px 30px -14px #000}}
+.spot b{font:700 15px/1.25 "Funnel Display","PingFang TC",sans-serif;letter-spacing:-.01em}
+.spot span{font-size:13px;line-height:1.2;color:var(--soft)}
+.spot:hover,.spot:focus-visible{background:var(--gold);color:var(--pine);scale:1.05;box-shadow:0 0 0 1.5px #ffffff4d,0 16px 34px -14px #000}
+.spot:hover span,.spot:focus-visible span{color:var(--pine)}
+.nogl #lab,.nogl .spots{display:none!important}
+/* research */
+#proj{display:grid;gap:20px;min-height:440px;align-content:start}
+.full{font-weight:500;font-size:18px;line-height:1.45}
+.num{display:flex;flex-wrap:wrap;gap:16px 40px}.num div{font-size:var(--m);line-height:1.35;color:var(--soft)}
+.num .big{display:block;font-size:clamp(40px,3.8vw,56px);line-height:1.1;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums}.num .up .big{color:var(--em)}
+.seq{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.seq button{display:grid;grid-template-rows:56px 46px 56px;gap:5px;transition:transform .2s}
+.seq i{display:block;width:100%;border-radius:8px}.seq .t0{align-self:end;background:var(--gold)}.seq .h0{align-self:start;background:var(--fill)}
+.seq b{font:700 19px/46px "Funnel Display",sans-serif;border-radius:12px;background:var(--tint);transition:background-color .2s,color .2s}
+.seq button:hover b,.seq [aria-pressed=true] b{background:var(--ink);color:var(--bg)}
+.key{font-weight:500;font-size:var(--m);display:flex;align-items:center;gap:8px}.key::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--k)}.read{min-height:3.2em}
+
+/* papers */
+.list{padding:112px 0 64px var(--gut);width:calc(62vw - 40px)}.list>*+*{margin-top:24px}
+.find{display:flex;align-items:center;gap:12px;border-radius:99px;padding:0 20px;background:var(--tint);box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s}
+.find:focus-within{box-shadow:inset 0 0 0 2px var(--em)}.find input{flex:1;font:inherit;font-size:16px;color:inherit;background:none;border:0;outline:0;height:52px;width:100%}.find input::placeholder{color:var(--soft);opacity:1}
+.year{margin:28px 0 10px}
+.item{border-radius:22px;transition:background-color .25s}.item:hover,.item:has([aria-expanded=true]){background:var(--tint)}
+.item>button{width:100%;text-align:left;display:grid;grid-template-columns:76px minmax(0,1fr) 36px;gap:3px 18px;padding:14px;border-radius:22px}
+.th{grid-row:1/4;width:76px;height:76px;border-radius:16px;display:grid;place-items:center;overflow:hidden;color:var(--stk);background:radial-gradient(circle at 60% 35%,var(--st1),var(--st2))}.th img{width:86%;height:86%;object-fit:contain}.th svg{width:28px;height:28px}
+.item h3{align-self:center;transition:color .2s}.item>button:hover h3{color:var(--em)}.item .tx{color:var(--soft);font-size:var(--m);line-height:1.45;grid-column:2/4}
+.pm{grid-column:3;grid-row:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--em);background:var(--tint);transition:transform .3s,background-color .2s,color .2s}.item [aria-expanded=true] .pm{transform:rotate(45deg);background:linear-gradient(var(--sel),var(--sel)),var(--tint);color:var(--ink);box-shadow:var(--ring)}
+.item b{color:var(--ink);font-weight:700}.open{display:grid;gap:18px;padding:4px 18px 20px 108px}
+
+/* try it */
+.try{display:grid;gap:14px;padding:22px;border-radius:24px;background:var(--tint)}
+.try .find{background:var(--bg)}
+.try input{font-family:"Funnel Display",ui-monospace,monospace;font-size:19px;letter-spacing:.14em;text-transform:uppercase}
+.try input::placeholder{letter-spacing:.06em;font-family:"Funnel Sans",sans-serif;font-size:16px;text-transform:none}
+.go2{height:40px;padding:0 18px;border-radius:99px;background:var(--fill);color:var(--on);font-weight:500;font-size:var(--m);flex:none}
+.go2:hover{background:var(--cyan)}
+.exam{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.exam button{height:40px;padding:0 13px;border-radius:99px;font-size:14px;font-weight:500;font-family:"Funnel Display",sans-serif;letter-spacing:.06em;background:var(--bg);color:var(--em)}
+.exam button:hover{background:linear-gradient(var(--sel),var(--sel)),var(--tint);color:var(--ink);box-shadow:var(--ring)}
+.hits{display:grid;gap:8px}
+.hit{text-decoration:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:18px;background:var(--bg);transition:box-shadow .2s}
+.hit:hover,.hit[aria-current=true]{box-shadow:inset 0 0 0 2px var(--em)}
+.hit .pct{font-family:"Funnel Display",sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;color:var(--em);font-variant-numeric:tabular-nums}
+.aa{display:flex;gap:3px;grid-column:2}
+.aa i{width:22px;height:26px;border-radius:6px;display:grid;place-items:center;font:700 13px/1 "Funnel Display",sans-serif;font-style:normal;background:light-dark(#dff3ec,var(--jade));color:var(--soft)}@supports not (color:light-dark(#000,#fff)){.aa i{background:#dff3ec}:where(.night) .aa i{background:var(--jade)}}
+.aa .m{background:var(--fill);color:var(--on)}.aa .s{background:var(--amber);color:var(--pine)}
+.hit .src{grid-column:2;font-size:14px;line-height:1.35;color:var(--soft)}
+.hit .src b{color:var(--ink);font-weight:500}
+.hit svg{grid-column:3;grid-row:1/3;color:var(--em)}
+.note{font-size:14px;line-height:1.45;color:var(--soft)}.note b{color:var(--ink);font-weight:700}
+/* work */
+.flow{list-style:none;margin:0;padding:0;display:grid;position:relative}
+.flow::before{content:"";position:absolute;left:35px;top:36px;bottom:36px;width:2px;background:var(--line)}
+.flow button{position:relative;width:100%;text-align:left;padding:12px 16px 12px 14px;border-radius:20px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px;align-items:center;transition:background-color .2s}
+.ic{grid-row:1/3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--em);box-shadow:inset 0 0 0 2px var(--line);transition:background-color .2s,color .2s,box-shadow .2s}
+.flow .soft{font-size:var(--m);line-height:1.45}.flow button:hover{background:var(--tint)}.flow [aria-pressed=true]{background:var(--tint)}.flow [aria-pressed=true] .ic{background:linear-gradient(var(--sel),var(--sel)),var(--tint);color:var(--ink);box-shadow:var(--ring)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}.tags li{font-size:var(--m);line-height:1;padding:9px 13px;border-radius:99px;background:var(--tint);color:var(--em);font-weight:500}
+
+/* about */
+.card{justify-self:center;width:min(320px,23vw,44svh);min-width:200px;perspective:900px}
+.tilt{aspect-ratio:4/5;border-radius:28px;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,-9deg));transition:transform .35s ease-out;background:linear-gradient(160deg,light-dark(var(--mist),#1f5548),light-dark(#a9ecd4,var(--forest)));box-shadow:0 34px 60px -24px light-dark(#19453b66,#020b08)}@supports not (color:light-dark(#000,#fff)){.tilt{background:linear-gradient(160deg,var(--mist),#a9ecd4);box-shadow:0 34px 60px -24px #19453b66}:where(.night) .tilt{background:linear-gradient(160deg,#1f5548,var(--forest));box-shadow:0 34px 60px -24px #020b08}}
+.mono{position:absolute;inset:0;border-radius:28px}
+/* the portrait inside the card: the shoulders stay in, the head rises out of it */
+.me3d{position:absolute;left:0;right:0;bottom:0;height:114%;clip-path:inset(0 round 0 0 28px 28px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.me3d canvas,#face canvas{position:absolute;left:50%;top:0;display:block}
+.nodots #face{background:url(portrait.webp) center/contain no-repeat}.nodots .me3d canvas,.nodots #face canvas{display:none}
+.mono{display:grid;place-items:center;color:#fff;font:700 min(120px,9vw)/1 "Funnel Display",sans-serif;letter-spacing:-.06em}
+.shine{position:absolute;inset:0;border-radius:28px;background:radial-gradient(circle at var(--mx,30%) var(--my,15%),light-dark(#ffffffb0,#ffffff26),transparent 55%)}@supports not (color:light-dark(#000,#fff)){.shine{background:radial-gradient(circle at var(--mx,30%) var(--my,15%),#ffffffb0,transparent 55%)}:where(.night) .shine{background:radial-gradient(circle at var(--mx,30%) var(--my,15%),#ffffff26,transparent 55%)}}
+.name{position:absolute;left:-24px;bottom:28px;transform:translateZ(60px);background:var(--mist);color:var(--pine);border-radius:14px;padding:11px 17px;font-weight:500;line-height:1.35;font-size:var(--m);box-shadow:0 12px 26px -12px #061a15}
+.path{list-style:none;padding:0;margin-top:clamp(28px,4vw,52px)!important;border-top:2px solid var(--em);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,2.6vw,40px)}
+.path li{padding-top:26px;position:relative;display:grid;gap:6px;align-content:start}
+.path li::before{content:"";position:absolute;top:-11px;left:0;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffe2a8,var(--amber) 38%,#a86500)}
+.path span{font-weight:700;font-size:var(--m);color:var(--em)}.path p,.cols p{font-size:16px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(48px,6vw,80px)!important}.cols>div{display:grid;gap:12px;align-content:start;background:var(--tint);border-radius:24px;padding:26px}.cols .tags li{background:light-dark(var(--mist),var(--pine))}@supports not (color:light-dark(#000,#fff)){.cols .tags li{background:var(--mist)}:where(.night) .cols .tags li{background:var(--pine)}}
+
+.bio{margin:6px 0 0;max-width:36rem;font-size:16px;line-height:1.45}.bio div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:4px 16px;padding:13px 0;border-top:1px solid var(--line)}.bio div:last-child{border-bottom:1px solid var(--line)}
+.bio dt{color:var(--soft)}.bio dd{margin:0;font-weight:500}
+/* contact and footer */
+.mail{font-size:clamp(20px,1.9vw,27px);line-height:1.2;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;min-height:32px}.mail:hover{color:var(--em)}
+.reach{container-type:inline-size;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.rc{position:relative;display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;text-decoration:none;background:var(--tint);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .3s cubic-bezier(.3,1.3,.4,1),border-color .2s,box-shadow .3s}
+.rc.wide{grid-column:1/-1;padding:20px;gap:16px}.rc.wide .btn{margin-left:auto;flex:none}
+a.rc:hover,.rc.wide:hover{border-color:var(--em);box-shadow:0 18px 36px -24px #061a15a0}a.rc:hover{transform:translateY(-3px)}a.rc:active{transform:scale(.98)}
+.tile{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:none;color:var(--em);background:var(--sel);box-shadow:var(--ring)}.wide .tile{width:56px;height:56px;border-radius:17px}.wide .tile svg{width:26px;height:26px}
+.tile .lg{width:22px;height:22px;fill:currentColor;stroke:none}
+.who{display:grid;line-height:1.35}.who b{font-size:17px;font-weight:600}.who .soft{font-size:var(--m)}
+.rc .up{margin-left:auto;align-self:start;color:var(--soft);transition:transform .25s,color .2s}a.rc:hover .up{transform:translate(3px,-3px);color:var(--em)}#copyMail{min-width:142px}#copyMail:hover svg{transform:none}
+footer{position:relative;z-index:2;background:color-mix(in srgb,var(--veil) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:28px var(--gut);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;transition:background-color .5s}
+[data-view=contact] footer{display:none}
+footer p{font-size:var(--m);color:var(--soft)}footer p b{display:block;color:var(--ink);font-weight:700}
+
+.wipe{position:fixed;left:0;right:0;top:-60vh;height:60vh;z-index:8;pointer-events:none;opacity:0;background:linear-gradient(180deg,transparent,#10b98155 55%,#f59e0b44 88%,transparent)}
+.wipe.go{animation:sweep .72s cubic-bezier(.5,0,.3,1)}
+@keyframes sweep{0%{opacity:0;translate:0 0}22%{opacity:1}100%{opacity:0;translate:0 190vh}}
+dialog{border:0;border-radius:28px;background:var(--bg);color:var(--ink);padding:24px;width:min(430px,calc(100vw - 32px));max-height:min(660px,86svh);margin:auto var(--gut) 24px auto;box-shadow:0 40px 80px -30px #061a15}
+dialog[open]{animation:in .35s cubic-bezier(.2,.8,.3,1)}dialog::backdrop{background:#061a1580}
+dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+dialog header button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--tint)}dialog header button:hover{color:var(--em)}
+.qs{display:grid;gap:8px;margin-top:16px}.qs button{text-align:left;min-height:52px;padding:10px 18px;border-radius:16px;background:var(--tint);font-weight:500;font-size:16px;line-height:1.35;transition:background-color .2s,color .2s}.qs button:hover{color:var(--em)}.qs [aria-expanded=true]{background:linear-gradient(var(--sel),var(--sel)),var(--tint);color:var(--ink)!important;box-shadow:var(--ring)}
+.ans{padding:4px 18px 12px;display:grid;gap:8px;font-size:16px}.ans a{font-weight:500;color:var(--em);padding-block:8px}
+
+@media(max-width:1100px){nav a{padding:0 11px}.logo{font-size:21px}.logo svg{width:20px;height:20px}.tools button{padding:0 10px}#cap{font-size:var(--s)}.t{padding-right:28px}}
+@media(max-width:900px) and (orientation:portrait),(max-width:700px){
+body{--b:16px}
+#stage{background:radial-gradient(100vw 50svh at 50% 40%,var(--st1),transparent),var(--st2)}
+.facts{gap:18px 34px!important}
+.cue{display:none}.mq{padding:11px 0}.mq span{gap:18px;padding-right:18px}
+#lab{min-height:150svh;padding-top:76px}#lab>div{top:min(54svh,420px)}.spot{padding:7px 12px;border-radius:14px}.spot b{font-size:13px}.spot span{display:none}
+#cap{display:none}
+nav{left:50%;top:auto;bottom:max(10px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(460px,calc(100vw - 16px));border-radius:24px;padding:5px;box-shadow:0 0 0 1px var(--line),0 14px 34px -10px #061a15a0}
+nav a{flex:1 1 0;flex-direction:column;gap:4px;height:54px;min-width:0;padding:0;font-size:12px;border-radius:19px}nav a svg{display:block;width:21px;height:21px}
+#pill{height:54px;top:5px;border-radius:19px}nav a span{line-height:1.1}
+.tools{top:max(12px,env(safe-area-inset-top,0px));right:12px;transition:transform .35s,background-color .5s}.down .tools:not(:focus-within){transform:translateY(-90px)}
+.pane{display:block;padding:46svh 0 0}
+.pane .t{max-width:none;padding:28px var(--gut) 40px;gap:20px;min-height:54svh;align-content:start;transition:background-color .5s}
+#hero{padding:0;display:grid;grid-template-columns:minmax(0,1fr);align-items:end}
+#hero .t{background:linear-gradient(transparent,color-mix(in srgb,var(--veil) 88%,transparent) 20%,var(--veil) 46%);border-radius:0;min-height:0;max-width:none;padding:64px var(--gut) 90px;gap:12px}
+#face{left:50%;top:max(58px,7svh);bottom:auto;height:min(54svh,112vw);-webkit-mask-image:linear-gradient(#000 72%,transparent 98%);mask-image:linear-gradient(#000 72%,transparent 98%)}
+
+.logo{left:var(--gut);top:14px;font-size:21px}body:not(.airy) .logo{display:none}
+#hi{padding:0;display:grid;grid-template-columns:minmax(0,1fr);align-items:end}#hi .t{background:none;min-height:0;padding-top:43svh;padding-bottom:100px;gap:14px}
+.nogl #stage{background:url(molecule.webp) center 36svh/auto 24svh no-repeat,var(--st2)!important}
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}
+#proj{min-height:0}.try{padding:16px;margin-inline:-4px}.hit{grid-template-columns:auto minmax(0,1fr);padding:11px 12px}.hit svg{display:none}.aa i{width:100%;height:28px}.aa{gap:2px}.seq{gap:4px}.seq button{grid-template-rows:48px 46px 48px}.seq b{font-size:17px;border-radius:9px}
+.band{padding-block:56px}.works{padding-top:0}.gain,.cards{grid-template-columns:minmax(0,1fr)}.cards{gap:12px}.proj,.proj:nth-child(n){grid-column:auto;height:clamp(280px,42vw,340px);padding:22px}.proj img{height:66%}.proj .go{left:22px;top:22px}
+.list{width:auto;margin-top:34svh;padding:28px var(--gut) 48px}
+#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#stats div{font-size:var(--s)}
+.item>button{grid-template-columns:56px minmax(0,1fr) 36px;gap:3px 14px;padding:12px 0}.item:hover,.item:has([aria-expanded=true]){background:none}.th{width:56px;height:56px;border-radius:14px;grid-row:1}.item .tx{grid-column:1/4}.item .tx:first-of-type{margin-top:8px}.open{padding:8px 0 22px}.item+.item{border-top:1px solid var(--line);border-radius:0}
+#me .pane{padding-top:78px;display:flex;flex-direction:column;gap:0}#me .card{order:-1;width:min(48vw,28svh);min-width:0;margin-bottom:calc(54svh - 78px - min(60vw,35svh));align-self:center}#me .pane .t{align-self:stretch;min-height:0}.name{left:-26px;bottom:-16px;font-size:13px;padding:8px 13px;border-radius:12px}.mono{font-size:76px}
+.path{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--em);gap:28px;margin-left:9px!important}.path li{padding:0 0 0 26px}.path li::before{left:-11px;top:2px}
+.cols{grid-template-columns:minmax(0,1fr)}
+footer{padding-bottom:104px}
+dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:28px 28px 0 0}
+}
+@container(max-width:520px){.rc.wide{flex-wrap:wrap;padding:16px;gap:14px}.rc.wide .btn{width:100%;margin:0}.wide .tile{width:48px;height:48px}.wide .who{flex:1}.mail{font-size:clamp(17px,5.8cqi,22px)}a.rc{padding:12px;gap:10px;border-radius:18px}a.rc .tile{width:44px;height:44px}}
+@container(max-width:460px){a.rc .up{display:none}}
+@container(max-width:400px){.gs{display:none}}
+@container(max-width:300px){a.rc{padding:10px;gap:8px}a.rc .tile{width:36px;height:36px;border-radius:11px}a.rc .tile svg{width:18px;height:18px}.who b{font-size:15px}.who .soft{font-size:13px}}
+@container(max-width:250px){.rc{grid-column:1/-1}.wide .tile{display:none}.mail{font-size:clamp(14px,7.6cqi,19px)}}
+@media(max-width:370px){.logo{font-size:19px;gap:6px}.logo svg{width:17px;height:17px}.tools button{padding:0 7px;min-width:40px}.seq{gap:2px}}
+@media(max-width:349px){nav a{font-size:11px}#hero .acts{flex-wrap:nowrap;gap:8px}#hero .btn{padding:0 13px;font-size:14px;gap:6px;white-space:nowrap}}
+@media(max-width:309px){.logo svg{display:none}nav a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}nav a svg{width:23px;height:23px}nav a,#pill{height:46px}.item h3{overflow-wrap:anywhere}#hero .btn svg{display:none}#hero .btn{font-size:13px;padding:0 12px}}
+@media(max-width:480px){.open .btn{flex:1 1 auto}}
+@media(max-width:900px) and (orientation:portrait) and (max-height:700px){#face{height:47svh;top:50px}#hero .t{gap:9px;padding-top:40px}}
+@media(min-width:701px) and (max-height:820px) and (orientation:landscape){.t{gap:15px;padding-block:88px 24px}h2{font-size:clamp(32px,3.2vw,44px)}.seq button{grid-template-rows:42px 42px 42px}.seq b{line-height:42px}.flow button{padding-block:8px}}
+@media(max-width:900px) and (orientation:portrait),(max-width:700px){.ttl{font-size:clamp(34px,9.6vw,60px)}.sub{font-size:clamp(16px,2.6vw,20px)}#hero .t{gap:14px;padding-bottom:104px}}
+@media(max-height:560px) and (orientation:landscape){.ttl{font-size:clamp(28px,4.6vw,38px)}.sub{font-size:15px;max-width:min(26em,38vw)}}
+@media(max-width:380px) and (orientation:portrait){.ttl{font-size:27px}.sub{font-size:15px;line-height:1.4}#hero .t{gap:10px;padding-top:36px;padding-bottom:92px}#hero .btn{min-height:44px;padding:0 15px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.wipe{display:none}}
+.still *,.still ::before,.still ::after{transition:none!important;animation:none!important}.still .rv{opacity:1;transform:none}.still .wipe{display:none}
+footer .acts{align-items:center}
+@media(max-height:560px) and (orientation:landscape){.name{bottom:-14px;font-size:13px;padding:8px 13px}#hero .t{padding-block:66px 12px;gap:10px;max-width:56vw}.cue{display:none}#face{left:80%;height:88svh}#lab h2{font-size:28px}#lab p{font-size:15px;max-width:26ch}#lab>div{top:72px}}
+@media(max-width:700px) and (orientation:landscape) and (max-height:500px){#hero.pane{padding-top:0}.logo{font-size:18px}#hero .t{background:linear-gradient(90deg,color-mix(in srgb,var(--veil) 95%,transparent) 72%,transparent);padding:62px 0 80px var(--gut);max-width:62vw;align-self:stretch;align-content:center}#hi .t{background:linear-gradient(90deg,color-mix(in srgb,var(--veil) 90%,transparent) 55%,transparent);align-self:stretch;align-content:center;padding-top:66px;padding-bottom:84px;gap:8px}#face{top:auto;bottom:0;-webkit-mask-image:none;mask-image:none}}
+@media(max-width:700px) and (orientation:landscape) and (max-height:500px){nav{bottom:6px;width:auto;padding:3px;border-radius:99px}nav a{height:38px;padding:0 11px;font-size:13px;border-radius:99px}nav a svg{display:none}#pill{height:38px;top:3px;border-radius:99px}.name{display:none}}
+@media(max-width:700px) and (orientation:landscape) and (max-height:340px){#hero .t{padding-block:54px 52px;gap:7px}.ttl{font-size:23px}.sub{font-size:13px;line-height:1.35}#hero .acts{margin-top:2px}#hero .btn{min-height:40px;padding:0 15px;font-size:14px}}
+@media(min-width:701px) and (max-height:500px) and (orientation:landscape){#cap{display:none}nav,.tools,.logo{top:12px}}
+/* very large screens: the words grow with the screen, the 3D already does */
+@media(min-width:2200px) and (min-height:1200px){body{--z:1.2}.t,nav,.tools,.logo,#cap,footer,.list,.band{zoom:var(--z);--gut:calc(4vw/var(--z))}.band{padding-inline:max(var(--gut),calc(50vw/var(--z) - 660px))}#hero .t{max-width:calc(41vw/var(--z))}.list{width:calc(62vw/var(--z) - 40px)}.ttl{font-size:clamp(36px,calc(3.85vw/var(--z)),72px)}.card{width:min(460px,20vw,44svh)}}
+@media(min-width:3000px) and (min-height:1600px){body{--z:1.65}.card{width:min(640px,20vw,44svh)}}
+</style>
+<noscript><style>nav,.tools,.works,.acts,#next,#cap,#face{display:none!important}#stage{background:url(molecule.webp) right 5vw center/38vw auto no-repeat,var(--st2)!important}@media(max-width:900px) and (orientation:portrait),(max-width:700px){#stage{background:url(molecule.webp) center 36svh/auto 24svh no-repeat,var(--st2)!important}}.plain{display:grid;gap:18px}.plain ul{margin:0;padding-left:20px;display:grid;gap:12px}</style></noscript>
+</head>
+<body data-view="home">
+<a class="skip" id="skip" href="#main" data-zh="跳到內容">Skip to content</a>
+<div id="prog" aria-hidden="true"></div><div class="wipe" id="wipe" aria-hidden="true"></div>
+<div id="stage" aria-hidden="true"><canvas id="gl"></canvas><p id="cap" style="max-width:none"><span></span></p></div>
+
+<header class="top"><a class="logo" href="#home" aria-label="Juan Yuune, home">Juan Yuune<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200 3.800 16.800"/></svg></a>
+<nav aria-label="Main" data-zl="主選單"><span id="pill"></span><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-zh="首頁">Home</span></a><a href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c0 9 10 9 10 18M17 3c0 9-10 9-10 18M8 6h8M8 18h8"/></svg><span data-zh="研究">Research</span></a><a href="#papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span data-zh="論文">Papers</span></a><a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span data-zh="工程">Work</span></a><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.500-7 8-7s8 2.500 8 7"/></svg><span data-zh="關於">About</span></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span data-zh="聯絡">Contact</span></a></nav>
+<div class="tools"><button id="ask" data-zh="提問">Ask</button><button id="lang" lang="zh-Hant" aria-label="中文，切換為中文">中文</button><button id="theme" aria-label="Switch light or dark" data-zl="切換淺色或深色"><svg viewBox="0 0 24 24"><path class="mo" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/><path class="su" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg></button></div></header>
+
+<main id="main">
+<section class="view" id="v-home"><div class="pane deep" id="hero"><div class="t">
+<h1 class="ttl" tabindex="-1" data-zh="用 AI 預測<br>免疫反應">Predicting immune responses with AI</h1>
+<p class="sub" data-zh="<b>Juan Peter Timothy Yuune</b>元智大學生物資訊博士研究生，兼職 AI 軟體工程師"><b>Juan Peter Timothy Yuune</b>PhD researcher in bioinformatics at Yuan Ze University and part-time AI software engineer</p>
+<div class="acts"><a class="btn main" href="#research"><span data-zh="看我的研究">View research</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="#contact" data-zh="與我聯絡">Get in touch</a></div></div>
+<div id="face" role="img" aria-label="Portrait of Juan Yuune made of dots, turning towards your pointer" data-zl="由光點組成的 Juan Yuune 肖像，會轉向你的游標"></div>
+<button class="cue" id="cue"><i></i><span data-zh="往下看">Scroll</span></button></div>
+<div class="sheet"><div class="mq" aria-hidden="true"><div id="mq"></div></div><div class="band gain"><ul class="facts"><li><b><em>5</em></b><span data-zh="篇論文，2 篇第一作者">papers, 2 as first author</span></li><li><b>3,166</b><span data-zh="個真實原子，即時運算">real atoms, drawn live</span></li><li><b>948</b><span data-zh="個真實表位可供檢索">real epitopes to search</span></li></ul><div><h2 data-zh="查詢已知範例，分數提升一倍以上">Looking up known examples more than doubled the score</h2>
+<p data-zh="DeepRAGIL-2 在預測新胜肽之前，會先尋找經實驗驗證的相似序列。加入檢索後，MCC 從 0.345 提升到 0.761。">Before DeepRAGIL-2 judges a new peptide, it finds similar ones already tested in the laboratory. That retrieval step raised its MCC from 0.345 to 0.761.</p>
+<p class="soft small" data-zh="MCC 是預測品質的分數：0 等於隨機猜測，1 代表完全正確。">MCC scores a prediction: 0 is no better than guessing and 1 is perfect.</p>
+<div class="acts"><a class="btn" href="#deepragil-2"><span data-zh="看這項研究">See this project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+<div class="bars"><div class="bar"><span data-zh="無檢索">Without retrieval</span><span class="big">0.345</span><i style="--w:34.5%"></i></div><div class="bar up"><span data-zh="有檢索">With retrieval</span><span class="big">0.761</span><i style="--w:76.1%"></i></div></div></div>
+<div class="band works"><h2 data-zh="四個研究模型">Four models from my research</h2><div class="cards" id="cards"></div></div></div>
+<div class="lab" id="lab"><div><h2 data-zh="我的桌子，3D 版">My desk, in 3D</h2><p class="lead" data-zh="拖曳可轉動桌子，並選擇桌上的任何一樣東西。">Drag to turn the desk, and choose anything on it.</p></div></div></section>
+
+<section class="view" id="v-research" hidden><div class="pane"><div class="t"><div class="chips" id="chips" role="group" aria-label="Research projects"></div><div id="proj" aria-live="polite"></div></div></div></section>
+
+<section class="view" id="v-papers" hidden><div class="list">
+<h2 tabindex="-1" aria-level="1" data-zh="論文">Papers</h2>
+<div class="num" id="stats"></div>
+<label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" aria-label="Search papers" data-zl="搜尋論文" placeholder="Search title, author or journal"></label>
+<div class="chips" id="topics" role="group" aria-label="Filter papers"></div>
+<p class="soft small" id="found" aria-live="polite"></p>
+<div id="plist"></div></div></section>
+
+<section class="view" id="v-work" hidden><div class="pane"><div class="t">
+<h2 tabindex="-1" aria-level="1" data-zh="兼職 AI 軟體工程師">Part-time AI software engineer</h2>
+<p data-zh="自 2025 年 3 月起，我在一家台灣資訊公司打造私有 AI 助理。徵信分析師以繁體中文詢問財務報表，並得到附上來源的答案。">Since March 2025 I have been building a private AI assistant at a Taiwan IT company. Credit analysts ask about financial reports in Traditional Chinese and get answers with sources.</p>
+<ol class="flow" id="flow"></ol>
+<ul class="tags"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>RAG</li><li>vLLM</li><li>SQLite</li><li>React</li><li>Next.js</li><li>TypeScript</li></ul></div></div></section>
+
+<section class="view" id="v-about" hidden><div id="me"><div class="pane"><div class="t">
+<h2 tabindex="-1" aria-level="1">Juan Peter Timothy Yuune</h2>
+<p class="lead" data-zh="我開發 AI 模型，只憑胜肽序列預測免疫系統的反應，協助研究人員選擇值得在實驗室測試的對象。">I develop AI models that predict how the immune system responds to a peptide from its sequence alone, helping researchers choose what to test in the laboratory.</p>
+<dl class="bio"><div><dt data-zh="實驗室">Lab</dt><dd data-zh="元智大學生物資訊實驗室">Bioinformatics Lab, Yuan Ze University</dd></div><div><dt data-zh="指導教授">Advisor</dt><dd data-zh="Yu-Yen Ou 教授">Prof. Yu-Yen Ou</dd></div></dl></div>
+<div class="card" id="card"><div class="tilt"><span class="mono" aria-hidden="true">JY</span><span class="shine"></span><span class="name" data-zh="台灣桃園">Taoyuan, Taiwan</span></div></div></div>
+<div class="sheet band wide"><h2 data-zh="經歷">My path</h2><ol class="path" id="path"></ol>
+<div class="cols"><div><h3 data-zh="研究工具">Research tools</h3><ul class="tags"><li>Python</li><li>PyTorch</li><li>ESM-2</li><li>ProtTrans</li><li>CNN</li><li>Knowledge-graph RAG</li><li>UniProt</li><li>IEDB</li></ul></div>
+<div><h3 data-zh="演講">Talks</h3><p data-zh="2023 年 CORISINDO 全國研究研討會，論文發表。2023 年 Sulawesi Education and Techno Expo，講者。">Paper presenter, CORISINDO National Research Seminar, 2023. Speaker, Sulawesi Education and Techno Expo, 2023.</p></div>
+<div><h3 data-zh="社群">Community</h3><p data-zh="2022 至 2023 年，Universitas Klabat 的 Google Developer Student Club，負責公共關係，並為 AI 組核心成員。">Google Developer Student Club, Universitas Klabat, 2022 to 2023. Public relations and AI core team.</p></div></div></div></div></section>
+
+<section class="view" id="v-contact" hidden><div class="pane deep" id="hi"><div class="t">
+<h2 tabindex="-1" aria-level="1" data-zh="與我聯絡">Get in touch</h2>
+<p class="lead" data-zh="歡迎來信討論免疫學、蛋白質模型與應用 AI 的研究合作。">I welcome research collaborations in immunology, protein models and applied AI.</p>
+<div class="reach"><div class="rc wide"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg></span><span class="who"><span class="soft" data-zh="電子郵件">Email</span><a class="mail big" href="mailto:juanyuune@gmail.com">juanyuune@gmail.com</a></span><button class="btn main" id="copyMail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.500A2.500 2.500 0 0 1 7.500 4H15"/></svg><span data-zh="複製信箱">Copy email</span></button></div>
+<a class="rc" href="https://scholar.google.com/citations?user=XKrc0Z0AAAAJ"><span class="tile"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769 0 9.500 12 0l12 9.500-5.242 4.269C17.548 11.249 14.978 9.500 12 9.500c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></span><span class="who"><b><span class="gs">Google </span>Scholar</b><span class="soft" data-zh="引用">Citations</span></span><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+<a class="rc" href="https://orcid.org/0009-0001-0492-8434"><span class="tile"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.900c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></span><span class="who"><b>ORCID</b><span class="soft" data-zh="研究者紀錄">Research ID</span></span><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+<a class="rc" href="https://www.linkedin.com/in/juanyuune/"><span class="tile"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.850 3.370-1.850 3.601 0 4.267 2.370 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 4.128zM7.119 20.452H3.555V9h3.564z"/></svg></span><span class="who"><b>LinkedIn</b><span class="soft" data-zh="工作與學歷">Experience</span></span><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+<a class="rc" href="https://github.com/juanyuune"><span class="tile"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.630 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.96-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.24 2.873.12 3.176.765.84 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.42.36.81 1.096.81 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><span class="who"><b>GitHub</b><span class="soft" data-zh="專案">Projects</span></span><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></div></section>
+</main>
+<noscript><div class="sheet band plain" style="position:relative;z-index:2"><h2>Papers</h2><ul><li><a href="https://doi.org/10.1080/07391102.2026.2741122">DeepRAGIL-2: A retrieval-augmented protein language model framework for sensitive and accurate prediction of IL-2-inducing peptides</a>. Journal of Biomolecular Structure and Dynamics, 2026.</li><li><a href="https://doi.org/10.1021/acs.jcim.5c02248">IFNg_DeepKG: A novel model for identifying interferon-gamma-inducing epitopes using knowledge graph RAG in biomedical applications</a>. Journal of Chemical Information and Modeling, 2026.</li><li><a href="https://doi.org/10.1016/j.bbrc.2026.154567">NeoGen-BC: A synergistic framework combining generative protein language models and multi-window deep learning for designing shared neoantigens in breast cancer</a>. Biochemical and Biophysical Research Communications, 2026.</li><li><a href="https://doi.org/10.1080/07391102.2025.2512448">DeepCR: Predicting cytokine receptor proteins through pretrained language models and deep learning networks</a>. Journal of Biomolecular Structure and Dynamics, 2026.</li><li><a href="https://stmikpontianak.org/ojs/index.php/corisindo/article/view/47">Sistem Identifikasi Cyberbullying Dan Analisis Kualitas Konten YouTube menggunakan Single-Layer Neural Network</a>. Prosiding CORISINDO, 2023.</li></ul>
+<h2>Work</h2><p>Since March 2025 I have been building a private AI assistant, part time, at a Taiwan IT company.</p>
+<h2>Contact</h2><p><a href="mailto:juanyuune@gmail.com">juanyuune@gmail.com</a>, <a href="https://www.linkedin.com/in/juanyuune/">LinkedIn</a>, <a href="https://github.com/juanyuune">GitHub</a>, <a href="https://scholar.google.com/citations?user=XKrc0Z0AAAAJ">Google Scholar</a>, <a href="https://orcid.org/0009-0001-0492-8434">ORCID</a></p><p class="soft">Turn on JavaScript to see the 3D models and the other tabs.</p></div></noscript>
+<div class="spots" id="spots" hidden aria-label="My desk"></div>
+<footer><p><b>Juan Peter Timothy Yuune</b><span data-zh="台灣元智大學生物資訊博士研究生">PhD researcher in bioinformatics, Yuan Ze University, Taiwan</span></p><div class="acts"><a class="btn main" id="next" href="#research"></a></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgT"><header><h3 id="dlgT" data-zh="快速解答">Quick answers</h3><button id="close" aria-label="Close" data-zl="關閉"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><p class="soft" data-zh="由 Juan 預先準備，並非 AI 聊天。">Prepared answers, not an AI chat.</p><div class="qs" id="qs"></div></dialog>
+
+<script src="atoms.js"></script>
+<script src="epitopes.js"></script>
+<script>// if a data file does not arrive, the page still works, with the still picture of the molecule
+if(typeof MOL=="undefined")window.MOL={n:0,res:[],data:""};if(typeof EPI=="undefined")window.EPI=[]</script>
+<script>
+{
+const $=i=>document.getElementById(i),all=(q,r=document)=>[...r.querySelectorAll(q)],root=document.documentElement;
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let zh=store.get('jy-lang')=='zh';
+const L=p=>Array.isArray(p)?p[zh?1:0]:p; // text pairs are [English, Chinese]
+
+const PUBS=[
+{id:'deepragil-2',shape:'retrieval',s:'DeepRAGIL-2',key:'yuune2026deepragil2',t:'A retrieval-augmented protein language model framework for sensitive and accurate prediction of IL-2-inducing peptides',a:['JPT Yuune','VT Le','YY Ou'],full:'Yuune, Juan Peter Timothy and Le, Van The and Ou, Yu-Yen',j:'Journal of Biomolecular Structure and Dynamics',y:2026,v:'44',n:'18',p:'8535-8550',doi:'10.1080/07391102.2026.2741122',k:['first','rag','cyto'],
+ d:['Each query peptide looks up its closest matches among experimentally validated sequences. That retrieval step mattered more than any other part of the model.','每段查詢胜肽都會在經實驗驗證的序列中尋找最相近的例子。這個檢索步驟比模型的其他部分都更重要。'],m:[['0.345',['MCC without retrieval','MCC，無檢索']],['0.761',['MCC with retrieval','MCC，有檢索'],1]]},
+{id:'ifng-deepkg',shape:'graph',s:'IFNg_DeepKG',key:'le2026ifngdeepkg',t:'A novel model for identifying interferon-gamma-inducing epitopes using knowledge graph RAG in biomedical applications',a:['VT Le','JPT Yuune','YY Ou'],full:'Le, Van The and Yuune, Juan Peter Timothy and Ou, Yu-Yen',j:'Journal of Chemical Information and Modeling',y:2026,v:'66',n:'1',p:'770-784',doi:'10.1021/acs.jcim.5c02248',k:['rag','cyto'],
+ d:['A knowledge graph links each epitope to what the sequence alone cannot say: its source protein, its host and the disease involved.','知識圖譜為每個表位補上序列本身無法說明的資訊：來源蛋白、宿主，以及相關疾病。'],m:[['0.99',['AUC, human test set','AUC，人類測試集'],1],['0.95',['AUC, mouse test set','AUC，小鼠測試集']]]},
+{id:'neogen-bc',shape:'peptides',s:'NeoGen-BC',key:'le2026neogenbc',t:'A synergistic framework combining generative protein language models and multi-window deep learning for designing shared neoantigens in breast cancer',a:['VT Le','JPT Yuune','JI Lai','YY Ou'],full:'Le, Van The and Yuune, Juan Peter Timothy and Lai, Jiun-I and Ou, Yu-Yen',j:'Biochemical and Biophysical Research Communications',y:2026,v:'836',n:'',p:'154567',doi:'10.1016/j.bbrc.2026.154567',k:['rag','cancer'],
+ d:['Many breast cancers share the same mutations. The framework finds immunogenic peptides around them and generates new candidates for vaccine research.','許多乳癌帶有相同的突變。此架構在這些突變附近找出具免疫原性的胜肽，並為疫苗研究產生新的候選。'],m:[['0.905',['AUC, independent test set','AUC，獨立測試集'],1]]},
+{id:'deepcr',shape:'membrane',s:'DeepCR',key:'le2025deepcr',t:'Predicting cytokine receptor proteins through pretrained language models and deep learning networks',a:['VT Le','JPT Yuune','TTP Vu','MS Malik','YY Ou'],full:'Le, Van The and Yuune, Juan Peter Timothy and Vu, Thi Thu Phuong and Malik, Muhammad Shahid and Ou, Yu-Yen',j:'Journal of Biomolecular Structure and Dynamics',y:2026,v:'44',n:'10',p:'4821-4838',doi:'10.1080/07391102.2025.2512448',k:['cyto'],
+ d:['Cytokine receptors cross the cell membrane and pass on immune signals. DeepCR tells them apart from other membrane proteins using sequence alone.','細胞激素受體穿過細胞膜並傳遞免疫訊號。DeepCR 只靠序列就能把它們與其他膜蛋白區分開來。'],m:[['0.97',['AUC, first independent test','AUC，第一組獨立測試'],1],['0.93',['AUC, second independent test','AUC，第二組獨立測試']]]},
+{key:'yuune2023cyberbullying',full:'Yuune, Juan Peter Timothy and Taju, S. W.',s:'Sistem Identifikasi Cyberbullying',t:'Dan Analisis Kualitas Konten YouTube menggunakan Single-Layer Neural Network',a:['JPT Yuune','SW Taju'],j:'Prosiding CORISINDO',y:2023,k:['first'],url:'https://stmikpontianak.org/ojs/index.php/corisindo/article/view/47',code:'https://github.com/juanpeter-yuune/Sistem-Identifikasi-Komentar-Bullying-di-Youtube',
+ d:['My undergraduate project, written in Indonesian: detecting cyberbullying in YouTube comments. I collected the data, trained the network and built the web system.','我的大學專題，以印尼文撰寫：偵測 YouTube 留言中的網路霸凌。資料收集、模型訓練與網頁系統皆由我完成。']}];
+const authors=p=>p.a.map(a=>a=='JPT Yuune'?`<b>${a}</b>`:a).join(', ');
+const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',THUMB=p=>p.shape?`<img src="${p.id}.webp" alt="" loading="lazy">`:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg>';
+const COPY=['Copy BibTeX','複製 BibTeX'],READ=['Read the paper','閱讀論文'];
+const copy=async(b,s)=>{const o=b.innerHTML;if(b.dataset.busy)return;b.dataset.busy=1;try{await navigator.clipboard.writeText(s);b.textContent=L(['Copied','已複製'])}catch{b.textContent=L(['Copy was blocked','無法複製'])}setTimeout(()=>{b.innerHTML=o;delete b.dataset.busy},1600)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cite]');if(!b)return;const p=PUBS[b.dataset.cite];
+const F=[['title',p.doi?p.s.replace('_','\\_')+': '+p.t:p.s+' '+p.t],['author',p.full],[p.doi?'journal':'booktitle',p.j],['volume',p.v],['number',p.n],['pages',p.p&&p.p.replace('-','--')],['year',p.y],['doi',p.doi],['url',p.url]].filter(f=>f[1]);
+copy(b,`@${p.doi?'article':'inproceedings'}{${p.key},\n${F.map(f=>`  ${f[0]}={${f[1]}}`).join(',\n')}\n}`)});
+$('copyMail').onclick=e=>copy(e.currentTarget,'juanyuune@gmail.com');
+
+// ---------- state shared with the 3D scene ----------
+const TABS=['home','research','papers','work','about','contact'];
+let view='home',proj=0,pick=-1,mark=-1,change=()=>{};
+const dark=()=>root.dataset.theme?root.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const SHAPES={home:'orbit',desk:'desk',papers:'slabs',work:'plates',about:'ring',contact:'final'};
+window.SITE={get:()=>({view,shape:view=='research'?(proj?PUBS[proj-1].shape:'open'):labOn&&view=='home'?'desk':SHAPES[view],tone:dark()?'night':'day',pick,plate:view=='research'&&proj==1?hitOn:labOn?labMark:mark}),on:f=>change=f,still:root.classList.contains('still')};
+
+// ---------- try it: the retrieval step, run against real IEDB epitopes ----------
+const GRP={};'AVLIMC FWY STNQ KRH DE GP'.split(' ').forEach((g,i)=>[...g].forEach(c=>GRP[c]=i));
+const sim=(a,b)=>{let t=0;for(let i=0;i<a.length;i++)t+=a[i]==b[i]?2:GRP[a[i]]!=null&&GRP[a[i]]==GRP[b[i]]?1:0;return t};
+function best(q){ // slides the shorter sequence along the longer one and keeps the best fit
+ return EPI.map(e=>{const[x,y]=q.length<=e[0].length?[q,e[0]]:[e[0],q];let b=0,at=0;
+  for(let o=0;o<=y.length-x.length;o++){const v=sim(x,y.slice(o,o+x.length));if(v>b){b=v;at=o}}
+  return{e,score:b/(x.length*2),off:q.length<=e[0].length?at:0,qoff:q.length<=e[0].length?0:at}})
+ .sort((a,b)=>b.score-a.score).slice(0,3)}
+let tryQ='',hits=[],hitOn=-1;
+const TRY=['GILGFVFTL','NLVPMVATV','SLLMWITQC','KTWGQYWQV'];
+function marks(q,e,off,qoff){let o='';for(let i=0;i<q.length;i++){const c=e[i+off-qoff],k=!c?'':q[i]==c?' class="m"':GRP[q[i]]!=null&&GRP[q[i]]==GRP[c]?' class="s"':'';o+=`<i${k}>${q[i]}</i>`}return o}
+function search(q){tryQ=q;hits=q.length>=8?best(q):[];hitOn=hits.length?0:-1;paint();change()}
+function paint(){const b=$('hits');if(!b)return;
+ b.innerHTML=hits.length?hits.map((h,i)=>`<a class="hit" href="https://www.iedb.org/epitope/${h.e[3]}" data-h="${i}"${i==hitOn?' aria-current="true"':''}><span class="pct">${Math.round(h.score*100)}%</span><span class="aa">${marks(tryQ,h.e[0],h.off,h.qoff)}</span><span class="src"><b>${h.e[0]}</b> · ${h.e[1]} · ${h.e[2]}</span>${ARROW}</a>`).join('')
+ :`<p class="note">${L(['Type at least 8 letters of an amino acid sequence.','請輸入至少 8 個胺基酸字母。'])}</p>`}
+function tryBox(){return `<div class="try"><h3 aria-level="2">${L(['Try the retrieval step','試試檢索這一步'])}</h3>
+ <p class="note">${L([`Type a peptide and I will look for its closest matches among <b>${EPI.length} real epitopes</b> from the Immune Epitope Database, all presented by HLA-A*02:01 with a positive T cell assay.`,`輸入一段胜肽，系統會在免疫表位資料庫（IEDB）的 <b>${EPI.length} 個真實表位</b>中尋找最相近的例子，這些表位皆由 HLA-A*02:01 呈現且 T 細胞試驗為陽性。`])}</p>
+ <label class="find"><input id="pep" maxlength="11" spellcheck="false" autocomplete="off" aria-label="${L(['Peptide sequence','胜肽序列'])}" placeholder="${L(['Type a peptide, e.g. GILGFVFTL','輸入胜肽，例如 GILGFVFTL'])}" value="${tryQ}"><button class="go2" id="run">${L(['Search','搜尋'])}</button></label>
+ <div class="exam"><span class="note">${L(['Or try','或試試'])}</span>${TRY.map(t=>`<button data-x="${t}">${t}</button>`).join('')}</div>
+ <div class="hits" id="hits" aria-live="polite"></div>
+ <p class="note">${L(['<b>What this is:</b> the lookup step, not a prediction. Scoring: 2 points for the same amino acid, 1 for one of the same chemical kind, as a share of the highest possible score. DeepRAGIL-2 gives its model matches like these as extra evidence; it does not decide by similarity alone.','<b>說明：</b>這是檢索步驟，不是預測。計分方式：胺基酸相同得 2 分，化學性質相同得 1 分，再除以最高可能分數。DeepRAGIL-2 會把這類相近例子作為額外證據提供給模型，而非僅憑相似度判斷。'])}</p></div>`}
+
+// ---------- research ----------
+const NAMES={R:['Arginine','精胺酸'],Q:['Glutamine','麩醯胺酸'],F:['Phenylalanine','苯丙胺酸'],G:['Glycine','甘胺酸'],P:['Proline','脯胺酸'],D:['Aspartate','天門冬胺酸'],T:['Threonine','蘇胺酸'],I:['Isoleucine','異白胺酸']};
+const most=Math.max(...MOL.res.flatMap(r=>[r[1],r[2]]));
+const readout=()=>{const r=MOL.res[pick];return r?L([`${NAMES[r[0]][0]}, position ${pick+1}: ${r[2]} contacts with the T cell receptor and ${r[1]} with HLA.`,`${NAMES[r[0]][1]}，第 ${pick+1} 位：與 T 細胞受體有 ${r[2]} 個接觸，與 HLA 有 ${r[1]} 個。`]):L(['HLA grips the ends. The T cell receptor reads the middle. Choose a residue to find it.','HLA 抓住兩端，T 細胞受體讀取中段。選一個殘基，在模型中找到它。'])};
+function research(){
+ $('chips').innerHTML=[['The question','研究問題'],...PUBS.slice(0,4).map(p=>p.s)].map((n,i)=>`<button aria-pressed="${i==proj}" data-p="${i}">${L(n)}</button>`).join('');
+ const p=PUBS[proj-1];
+ $('proj').innerHTML=p?`<h2 tabindex="-1" aria-level="1">${p.s}</h2><p class="full">${p.t}</p><p>${L(p.d)}</p><div class="num">${p.m.map(m=>`<div${m[2]?' class="up"':''}><span class="big">${m[0]}</span>${L(m[1])}</div>`).join('')}</div><div class="acts"><a class="btn main" href="https://doi.org/${p.doi}">${L(READ)}${ARROW}</a><button class="btn" data-cite="${proj-1}">${L(COPY)}</button></div>${p.id=='deepragil-2'?tryBox():''}`
+ :`<h2 tabindex="-1" aria-level="1">${L(['Which peptides wake the immune system?','哪些胜肽<br>會喚醒免疫系統？'])}</h2><p>${L(['Cells show short protein fragments, called peptides, to T cells. This is a real one, with the HLA protein that held it pulled apart.','細胞會把稱為胜肽的蛋白質短片段展示給 T 細胞。這是一段真實的胜肽，原本抓住它的 HLA 蛋白已被拆開。'])}</p>
+ <div style="display:grid;gap:8px"><span class="key" style="--k:var(--gold)">${L(['Contacts with the T cell receptor','與 T 細胞受體的接觸'])}</span><div class="seq" id="seq">${MOL.res.map((r,i)=>`<button aria-pressed="${i==pick}" data-r="${i}" aria-label="${L(NAMES[r[0]])} ${i+1}"><i class="t0" style="height:${r[2]/most*100}%"></i><b>${r[0]}</b><i class="h0" style="height:${r[1]/most*100}%"></i></button>`).join('')}</div><span class="key" style="--k:var(--fill)">${L(['Contacts with HLA','與 HLA 的接觸'])}</span></div>
+ <p class="read" id="read">${readout()}</p><p class="soft small"><a href="https://www.rcsb.org/structure/5C0B">PDB 5C0B</a>. ${L(['Contacts: pairs of non-hydrogen atoms closer than 4 Å.','接觸：距離小於 4 Å 的非氫原子對。'])}</p>`}
+$('proj').addEventListener('input',e=>{if(e.target.id=='pep'){const v=e.target.value.toUpperCase().replace(/[^ACDEFGHIKLMNPQRSTVWY]/g,'');e.target.value=v;search(v)}});
+$('proj').addEventListener('click',e=>{const x=e.target.closest('[data-x]'),h=e.target.closest('[data-h]'),g=e.target.closest('#run');
+ if(x){$('pep').value=x.dataset.x;search(x.dataset.x);$('pep').focus()}
+ else if(h)lift(h);
+ else if(g)$('pep').focus()});
+const lift=h=>{if(!h||hitOn==+h.dataset.h)return;hitOn=+h.dataset.h;all('[data-h]').forEach((c,k)=>c.setAttribute('aria-current',k==hitOn));change()};
+$('proj').addEventListener('pointerover',e=>{if(e.pointerType=='mouse')lift(e.target.closest('[data-h]'))});
+$('proj').addEventListener('focusin',e=>lift(e.target.closest('[data-h]')));
+$('proj').addEventListener('keydown',e=>{if(e.target.id=='pep'&&e.key=='Enter'){e.preventDefault();$('pep').blur()}});
+$('chips').onclick=e=>{const b=e.target.closest('[data-p]');if(b)location.hash=+b.dataset.p?PUBS[b.dataset.p-1].id:'research'};
+$('proj').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;pick=pick==+b.dataset.r?-1:+b.dataset.r;all('[data-r]').forEach((c,i)=>c.setAttribute('aria-pressed',i==pick));$('read').textContent=readout();change()});
+addEventListener('keydown',e=>{if(view!='research'||$('dlg').open||!/^Arrow(Left|Right)$/.test(e.key))return;const n=(proj+(e.key=='ArrowRight'?1:4))%5;location.hash=n?PUBS[n-1].id:'research'});
+
+// ---------- papers ----------
+const TOPICS=[['all',['All','全部']],['first',['First author','第一作者']],['rag',['Retrieval (RAG)','檢索 (RAG)']],['cyto',['Cytokines','細胞激素']],['cancer',['Cancer','癌症']]];
+let topic='all',opened=0;
+function stats(){$('stats').innerHTML=[[4,['Journal papers','期刊論文']],[1,['Conference paper','研討會論文']],[2,['As first author','第一作者'],1]].map(s=>`<div${s[2]?' class="up"':''}><span class="big" data-n="${s[0]}">${s[0]}</span>${L(s[1])}</div>`).join('')}
+function count(){if(SITE.still)return;const t0=performance.now(),els=all('[data-n]');const f=t=>{const k=Math.min(1,(t-t0)/700);els.forEach(e=>e.textContent=Math.round(e.dataset.n*k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function papers(){
+ $('topics').innerHTML=TOPICS.map(t=>`<button aria-pressed="${t[0]==topic}" data-t="${t[0]}">${L(t[1])}</button>`).join('');
+ const q=$('q').value.trim().toLowerCase(),hit=PUBS.map((p,i)=>[p,i]).filter(([p])=>(topic=='all'||p.k.includes(topic))&&(!q||[p.s,p.t,p.a.join(' '),p.full,p.j,p.y,...p.d].join(' ').toLowerCase().includes(q)));
+ $('found').textContent=hit.length?L([`Showing ${hit.length} of ${PUBS.length}`,`顯示 ${hit.length} / ${PUBS.length} 篇`]):L(['No paper matches. Try another word or choose All.','找不到符合的論文，請換個字詞或選擇「全部」。']);
+ $('plist').innerHTML=[...new Set(hit.map(h=>h[0].y))].map(y=>`<h3 class="year" aria-level="2">${y}</h3>`+hit.filter(h=>h[0].y==y).map(([p,i])=>`<article class="item" data-i="${i}"><button aria-expanded="${opened==i}"><span class="th">${THUMB(p)}</span><h3>${p.s}</h3><span class="pm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="tx">${p.t}</span><span class="tx">${authors(p)}. ${p.j}</span></button>
+ <div class="open"${opened==i?'':' hidden'}><p>${L(p.d)}</p><div class="acts"><a class="btn main" href="${p.doi?'https://doi.org/'+p.doi:p.url}">${L(READ)}${ARROW}</a><button class="btn" data-cite="${i}">${L(COPY)}</button>${p.doi?`<a class="btn" href="#${p.id}">${L(['See it in 3D','看 3D 模型'])}</a>`:`<a class="btn" href="${p.code}">${L(['Code on GitHub','GitHub 程式碼'])}</a>`}</div></div></article>`).join('')).join('')}
+$('topics').onclick=e=>{const b=e.target.closest('[data-t]');if(b){topic=b.dataset.t;papers()}};
+$('q').oninput=papers;
+$('plist').addEventListener('click',e=>{const b=e.target.closest('.item>button');if(!b)return;const i=+b.parentNode.dataset.i;opened=opened==i?-1:i;all('.item').forEach(a=>{const o=+a.dataset.i==opened;a.firstElementChild.setAttribute('aria-expanded',o);a.querySelector('.open').hidden=!o});mark=opened;change()});
+$('plist').addEventListener('pointerover',e=>{const a=e.target.closest('.item');if(a&&e.pointerType=='mouse'&&mark!=+a.dataset.i){mark=+a.dataset.i;change()}});
+
+// ---------- work, about, quick answers ----------
+const FLOW=[[['Understand','理解'],['Decide if the question needs one exact figure or a wider analysis.','判斷問題需要一個確切數字，還是更完整的分析。']],[['Retrieve','檢索'],['Match the wording to reporting concepts and query the database.','將用詞對應到財報概念，並查詢資料庫。']],[['Compute','計算'],['Work out financial ratios from the retrieved values.','用取得的數值計算財務比率。']],[['Answer','回答'],['Write the reply on local hardware, with sources.','在本地硬體上產生回覆，並附上來源。']]];
+const FI=["<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-4-4\"/>", "<ellipse cx=\"12\" cy=\"6\" rx=\"7\" ry=\"3\"/><path d=\"M5 6v12c0 1.700 3 3 7 3s7-1.300 7-3V6M5 12c0 1.700 3 3 7 3s7-1.300 7-3\"/>", "<path d=\"M5 3h14v18H5zM9 7h6M9 12h.1M12 12h.1M15 12h.1M9 16h.1M12 16h.1M15 16h.1\"/>", "<path d=\"M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5\"/>"];
+const PATH=[[['2019 to 2023','2019 至 2023'],['Bachelor of Computer Science','資訊科學學士'],['Universitas Klabat, Indonesia. GPA 3.94 of 4.00.','印尼 Universitas Klabat，GPA 3.94 / 4.00。']],[['Since February 2024','2024 年 2 月起'],['PhD researcher','博士研究生'],['Bioinformatics Lab, Yuan Ze University, Taiwan.','台灣元智大學生物資訊實驗室。']],[['Since March 2025','2025 年 3 月起'],['AI software engineer','AI 軟體工程師'],['Part time, at a Taiwan IT company.','兼職，任職於一家台灣資訊公司。']],[['Since February 2026','2026 年 2 月起'],['Teaching assistant','教學助理'],['Yuan Ze University, Taiwan.','台灣元智大學。']]];
+const QA=[[['What do you research?','你研究什麼？'],['I build models that read a peptide’s sequence and predict how the immune system will respond to it.','我開發能讀取胜肽序列、並預測免疫系統如何反應的模型。'],'research',['See the research','看研究']],
+[['Which paper should I read first?','應該先讀哪篇論文？'],['DeepRAGIL-2, my first-author journal paper. It predicts peptides that induce IL-2.','DeepRAGIL-2，這是我以第一作者發表的期刊論文，預測能誘導 IL-2 的胜肽。'],'deepragil-2',['Open DeepRAGIL-2','開啟 DeepRAGIL-2']],
+[['What do you do as an engineer?','你的工程工作是什麼？'],['I build a private AI assistant that answers questions about financial reports in Traditional Chinese.','我打造私有 AI 助理，以繁體中文回答財務報表的問題。'],'work',['See the work','看工程']],
+[['How can I reach you?','如何聯絡你？'],['Email juanyuune@gmail.com, or find me on LinkedIn.','請寄信至 juanyuune@gmail.com，或在 LinkedIn 上找我。'],'contact',['Contact','聯絡']]];
+function rest(){
+ $('flow').innerHTML=FLOW.map((f,i)=>`<li><button aria-pressed="${view=='work'&&mark==i}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${FI[i]}</svg></span><h3 aria-level="2">${L(f[0])}</h3><span class="soft">${L(f[1])}</span></button></li>`).join('');
+ all('button',$('flow')).forEach((b,i,s)=>b.onclick=()=>{mark=mark==i?-1:i;s.forEach((c,k)=>c.setAttribute('aria-pressed',k==mark));change()});
+ $('path').innerHTML=PATH.map(p=>`<li><span>${L(p[0])}</span><h3>${L(p[1])}</h3><p>${L(p[2])}</p></li>`).join('');
+ $('qs').innerHTML=QA.map(q=>`<button aria-expanded="false">${L(q[0])}</button><div class="ans" hidden><p>${L(q[1])}</p><a href="#${q[2]}">${L(q[3])}</a></div>`).join('');
+ all('button',$('qs')).forEach(b=>b.onclick=()=>{const o=b.nextElementSibling.hidden;b.nextElementSibling.hidden=!o;b.setAttribute('aria-expanded',o)});
+ all('a',$('qs')).forEach(a=>a.addEventListener('click',()=>$('dlg').close()))}
+$('ask').onclick=()=>$('dlg').showModal();$('close').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+
+// ---------- the small movements: progress, reveals, tilt ----------
+const MQ=[['Protein language models','蛋白質語言模型'],['Immunopeptidomics','免疫胜肽體學'],['Retrieval-augmented generation','檢索增強生成'],['Neoantigen design','新抗原設計'],['Cytokine receptors','細胞激素受體'],['Yuan Ze University','元智大學'],['Taiwan','台灣']];
+const marquee=()=>{const one=MQ.map(m=>`<span>${L(m)}</span>`).join('');$('mq').innerHTML=one+one};
+const prog=()=>{const h=document.documentElement.scrollHeight-innerHeight;root.style.setProperty('--p',h>0?Math.min(1,scrollY/h):0)};
+let seen=null;
+function polish(){ // fade each block in as it arrives
+ all('.band h2,.gain .bars,.gain>div:first-child,.proj,.cols>div,.path li,#lab>div,.try,.item,.flow li').forEach((e,i)=>{if(e.dataset.rv)return;e.dataset.rv=1;e.classList.add('rv');e.style.setProperty('--d',(i%4)*.08+'s')});
+ if(SITE.still||!window.IntersectionObserver){all('.rv').forEach(e=>e.classList.add('in'));return}
+ seen=seen||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');seen.unobserve(x.target)}}),{rootMargin:'0px 0px -8%'});
+ all('.rv:not(.in)').forEach(e=>seen.observe(e))}
+setTimeout(()=>all('.rv').forEach(e=>e.classList.add('in')),2600); // never leave anything hidden
+if(!SITE.still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+ addEventListener('pointermove',e=>{const b=e.target.closest('.btn,.spot');all('.btn,.spot').forEach(q=>{if(q!=b)q.style.translate=''});
+  if(!b)return;const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.16}px ${(e.clientY-r.top-r.height/2)*.22}px`},{passive:true});
+ addEventListener('pointermove',e=>{const p=e.target.closest('.proj');all('.proj').forEach(q=>{if(q!=p)q.style.cssText=''});
+  if(!p)return;const r=p.getBoundingClientRect(),u=(e.clientX-r.left)/r.width-.5,v=(e.clientY-r.top)/r.height-.5;
+  p.style.setProperty('--ry',u*7+'deg');p.style.setProperty('--rx',-v*6+'deg');p.style.setProperty('--mx',u);p.style.setProperty('--my',v);p.style.setProperty('--gx',(u+.5)*100+'%');p.style.setProperty('--gy',(v+.5)*100+'%')},{passive:true});}
+
+// ---------- home cards, stage captions, next tab ----------
+const SPOT=[['research',['Research','研究'],['The protein model','蛋白質模型']],['papers',['Papers','論文'],['The stack of papers','那疊論文']],['work',['Work','工程'],['The screen','螢幕']],['about',['About','關於'],['The photograph','那張照片']],['contact',['Contact','聯絡'],['The envelope','信封']]];
+let labOn=false,labMark=-1;
+const spots=()=>{$('spots').innerHTML=SPOT.map((p,i)=>`<a class="spot" href="#${p[0]}" data-s="${i}"><b>${L(p[1])}</b><span>${L(p[2])}</span></a>`).join('')};
+SITE.place=pts=>{const el=all('.spot'),m=12;pts.forEach((p,i)=>{const e=el[i];if(!e)return;e.hidden=!p[2];if(p[2]){const w=e.offsetWidth/2,h=e.offsetHeight/2;
+ e.style.translate=`${Math.round(Math.max(w+m,Math.min(innerWidth-w-m,p[0])))}px ${Math.round(Math.max(h+70,Math.min(innerHeight-h-m,p[1])))}px`}})};
+$('spots').addEventListener('pointerover',e=>{const a=e.target.closest('[data-s]');if(a&&e.pointerType=='mouse'&&labMark!=+a.dataset.s){labMark=+a.dataset.s;change()}});
+$('spots').addEventListener('focusin',e=>{const a=e.target.closest('[data-s]');if(a){labMark=+a.dataset.s;change()}});
+$('spots').addEventListener('pointerout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest('[data-s]')){labMark=-1;change()}});
+function labCheck(){const r=$('lab').getBoundingClientRect(),on=view=='home'&&r.top<innerHeight*.3&&r.bottom>innerHeight*.3;
+ $('spots').style.visibility=r.top<innerHeight*.2?'':'hidden'; // labels wait until the desk is in view
+ if(on==labOn)return;labOn=on;labMark=-1;document.body.classList.toggle('lab',on);$('spots').hidden=!on;change();cap()}
+const LINE=[['Predicts peptides that induce IL-2','預測能誘導 IL-2 的胜肽'],['Finds epitopes that induce interferon-gamma','找出能誘導干擾素-γ 的表位'],['Designs shared neoantigens for breast cancer','設計乳癌共通的新抗原'],['Recognises cytokine receptors from sequence','從序列辨識細胞激素受體']];
+const CAP={orbit:['3,166 atoms of a real immune protein circle me. Click to scatter them.','真實免疫蛋白的 3,166 個原子環繞著我，點擊可打散。'],protein:['3,166 atoms of a real immune protein. The peptide it shows to T cells is gold. Drag to spin, click to scatter.','真實免疫蛋白的 3,166 個原子，展示給 T 細胞的胜肽為金色。拖曳可旋轉，點擊可打散。'],
+open:['The HLA protein pulled apart around its peptide, in gold.','HLA 蛋白已拆開，中間金色的是胜肽。'],retrieval:['A query peptide, in gold, reaches its three closest matches.','金色的查詢胜肽連到三個最相近的例子。'],graph:['An epitope, in gold, linked to the facts known about it.','金色的表位與其已知資訊相連。'],
+desk:['My desk, built from the same atoms. Drag to turn it, and choose an object.','我的桌子，由同樣的原子組成。拖曳可轉動，並選擇桌上的物件。'],
+ peptides:['Seven peptides that share one mutation, in gold.','七段胜肽帶有同一個突變，以金色標示。'],membrane:['A receptor in the cell membrane, with a cytokine above it in gold.','細胞膜中的受體，上方金色的是細胞激素。'],slabs:['One panel for each paper. Point at a paper to light its panel.','每篇論文一塊面板，指向論文即可點亮。'],plates:['One layer for each step. Choose a step to light its layer.','每個步驟一層，選擇步驟即可點亮。']};
+const cap=()=>{const c=view=='contact'?0:CAP[SITE.get().shape];document.querySelector('#cap span').textContent=c?L(c):''};
+const NAME=[['Home','首頁'],['Research','研究'],['Papers','論文'],['Work','工程'],['About','關於'],['Contact','聯絡']];
+const extra=()=>{$('cards').innerHTML=PUBS.slice(0,4).map((p,i)=>`<a class="proj" href="#${p.id}"><img src="${p.id}.webp" alt="" loading="lazy"><span class="go">${ARROW}</span><h3>${p.s}</h3><p>${L(LINE[i])}</p></a>`).join('')};
+function chrome(){cap();document.title=view=='home'?'Juan Peter Timothy Yuune':(proj&&view=='research'?PUBS[proj-1].s:L(NAME[TABS.indexOf(view)]))+' | Juan Yuune';const n=(TABS.indexOf(view)+1)%6;$('next').hash=TABS[n];$('next').innerHTML=`<span>${L(['Next','下一頁'])}: ${L(NAME[n])}</span>${ARROW}`;
+ const a=document.querySelector('nav [aria-current]');if(a){$('pill').style.width=a.offsetWidth+'px';$('pill').style.transform=`translateX(${a.offsetLeft}px)`}}
+addEventListener('resize',()=>chrome());
+let lastY=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-lastY)>8||y<80){document.body.classList.toggle('down',y>80&&y>lastY);lastY=y}labCheck();prog();airy()},{passive:true});addEventListener('resize',labCheck);document.fonts&&document.fonts.ready.then(()=>chrome());
+
+// ---------- language, theme, tabs ----------
+// the plain white bar belongs to the opening and contact screens; everywhere else the menu gets its box back
+const airy=()=>{const b=document.body.classList,on=/home|contact/.test(view)&&scrollY<innerHeight*(view=='home'?.82:.12);b.toggle('sc',scrollY>60);if(on!=b.contains('airy')){b.toggle('airy',on);chrome()}};
+function speak(){root.lang=zh?'zh-Hant':'en';all('[data-zl]').forEach(e=>{e.dataset.el??=e.getAttribute('aria-label');e.setAttribute('aria-label',zh?e.dataset.zl:e.dataset.el)});all('[data-zh]').forEach(e=>{e.dataset.en??=e.innerHTML;e.innerHTML=zh?e.dataset.zh:e.dataset.en});
+ $('lang').textContent=zh?'EN':'中文';$('lang').lang=zh?'en':'zh-Hant';$('lang').setAttribute('aria-label',zh?'EN, switch to English':'中文，切換為中文');$('q').placeholder=L(['Search title, author or journal','搜尋標題、作者或期刊']);research();stats();papers();rest();extra();spots();marquee();chrome();polish()}
+$('lang').onclick=()=>{zh=!zh;store.set('jy-lang',zh?'zh':'en');speak()};
+$('cue').onclick=()=>document.querySelector('#v-home .sheet').scrollIntoView({behavior:SITE.still?'auto':'smooth'});
+const tint=()=>{root.classList.toggle('night',dark());document.querySelector('meta[name=theme-color]').content=dark()?'#061a15':'#f0fdf9'};tint();
+$('theme').onclick=()=>{root.dataset.theme=dark()?'light':'dark';store.set('jy-theme',root.dataset.theme)};
+new MutationObserver(()=>{tint();change()}).observe(root,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{tint();change()});
+function go(first){const h=location.hash.slice(1),pi=PUBS.findIndex(p=>p.id&&p.id==h),old=view;view=pi>=0?'research':TABS.includes(h)?h:'home';proj=pi+1;if(view!='research')pick=-1;mark=view=='papers'?opened:-1;
+ if(view!='home'&&labOn){labOn=false;labMark=-1;document.body.classList.remove('lab');$('spots').hidden=true}
+ TABS.forEach(t=>$('v-'+t).hidden=t!=view);document.body.dataset.view=view;all('nav a').forEach(a=>a.hash=='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(view=='research'){research();if(proj==1)paint();const c=$('chips'),b=c.children[proj];c.scrollLeft=b.offsetLeft-c.offsetLeft-24}
+ if(view=='work')rest();if(view=='papers')count();
+ chrome();if(old!=view||first){scrollTo(0,0)}labCheck();prog();airy();polish();
+ if(!first&&old!=view&&!SITE.still){const w=$('wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go')}
+ if(!first){const h=document.querySelector(`#v-${view} h1,#v-${view} h2`);if(h)h.focus({preventScroll:true})}change()}
+$('skip').onclick=e=>{e.preventDefault();const h=document.querySelector(`#v-${view} h1,#v-${view} h2`);if(h){h.focus();h.scrollIntoView({block:'center'})}};
+addEventListener('hashchange',()=>go());speak();go(true);
+
+// The portrait of dots lives in portrait.js. Here the About card tilts towards the pointer.
+if(!SITE.still)addEventListener('pointermove',e=>{if(view!='about')return;const r=$('card').getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,c=v=>Math.max(-1,Math.min(1,v)),s=$('card').style;
+ s.setProperty('--ry',c(x)*17+'deg');s.setProperty('--rx',-c(y)*13+'deg');s.setProperty('--mx',(x+.5)*100+'%');s.setProperty('--my',(y+.5)*100+'%')},{passive:true});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous"></script>
+<script src="scene.js"></script>
+<script src="portrait.js"></script>
+</body>
+</html>
