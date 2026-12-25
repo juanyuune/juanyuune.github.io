@@ -8,7 +8,7 @@
 <!-- When the site has its public address, write it in full in front of share.jpg -->
 <meta property="og:image" content="https://juanyuune.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Juan Yuune beside a 3D immune protein"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#061a15">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "#juan", "name": "Juan Peter Timothy Yuune", "alternateName": ["Juan Yuune", "JPT Yuune"], "jobTitle": "PhD researcher in bioinformatics", "email": "mailto:juanyuune@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "Yuan Ze University", "address": {"@type": "PostalAddress", "addressLocality": "Taoyuan", "addressCountry": "TW"}}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universitas Klabat"}, "knowsAbout": ["Bioinformatics", "Protein language models", "Immunology", "Retrieval-augmented generation"], "sameAs": ["https://www.linkedin.com/in/juanyuune/", "https://github.com/juanyuune", "https://scholar.google.com/citations?user=XKrc0Z0AAAAJ", "https://orcid.org/0009-0001-0492-8434"]}, {"@type": "ScholarlyArticle", "headline": "DeepRAGIL-2: A retrieval-augmented protein language model framework for sensitive and accurate prediction of IL-2-inducing peptides", "author": [{"@id": "#juan"}, {"@type": "Person", "name": "Van The Le"}, {"@type": "Person", "name": "Yu-Yen Ou"}], "isPartOf": {"@type": "Periodical", "name": "Journal of Biomolecular Structure and Dynamics"}, "datePublished": "2026", "sameAs": "https://doi.org/10.1080/07391102.2026.2741122"}, {"@type": "ScholarlyArticle", "headline": "IFNg_DeepKG: A novel model for identifying interferon-gamma-inducing epitopes using knowledge graph RAG in biomedical applications", "author": [{"@type": "Person", "name": "Van The Le"}, {"@id": "#juan"}, {"@type": "Person", "name": "Yu-Yen Ou"}], "isPartOf": {"@type": "Periodical", "name": "Journal of Chemical Information and Modeling"}, "datePublished": "2026", "sameAs": "https://doi.org/10.1021/acs.jcim.5c02248"}, {"@type": "ScholarlyArticle", "headline": "NeoGen-BC: A synergistic framework combining generative protein language models and multi-window deep learning for designing shared neoantigens in breast cancer", "author": [{"@type": "Person", "name": "Van The Le"}, {"@id": "#juan"}, {"@type": "Person", "name": "Jiun-I Lai"}, {"@type": "Person", "name": "Yu-Yen Ou"}], "isPartOf": {"@type": "Periodical", "name": "Biochemical and Biophysical Research Communications"}, "datePublished": "2026", "sameAs": "https://doi.org/10.1016/j.bbrc.2026.154567"}, {"@type": "ScholarlyArticle", "headline": "DeepCR: Predicting cytokine receptor proteins through pretrained language models and deep learning networks", "author": [{"@type": "Person", "name": "Van The Le"}, {"@id": "#juan"}, {"@type": "Person", "name": "Thi Thu Phuong Vu"}, {"@type": "Person", "name": "Muhammad Shahid Malik"}, {"@type": "Person", "name": "Yu-Yen Ou"}], "isPartOf": {"@type": "Periodical", "name": "Journal of Biomolecular Structure and Dynamics"}, "datePublished": "2026", "sameAs": "https://doi.org/10.1080/07391102.2025.2512448"}]}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try{const t=localStorage.getItem('jy-theme');if(t)document.documentElement.dataset.theme=t}catch{}
@@ -53,7 +53,7 @@ body::after{content:"";position:fixed;inset:0;z-index:7;pointer-events:none;opac
 #stage{position:fixed;inset:0;z-index:1;pointer-events:none;color:var(--stk);--l:50vw;background:radial-gradient(46vw 78vh at 71vw 52vh,light-dark(#a9ecd4,#17443a),transparent 74%),linear-gradient(100deg,light-dark(var(--mist),var(--pine)) 8%,light-dark(#dcf7ed,#0a231d) 58%,light-dark(#c2f0df,var(--forest)))}@supports not (color:light-dark(#000,#fff)){#stage{background:radial-gradient(46vw 78vh at 71vw 52vh,#a9ecd4,transparent 74%),linear-gradient(100deg,var(--mist) 8%,#dcf7ed 58%,#c2f0df)}:where(.night) #stage{background:radial-gradient(46vw 78vh at 71vw 52vh,#17443a,transparent 74%),linear-gradient(100deg,var(--pine) 8%,#0a231d 58%,var(--forest))}}
 [data-view=home]:not(.lab) #cap{display:none}[data-view=papers] #stage{--l:62vw}
 #gl{position:absolute;inset:0;width:100%;height:100%}
-.nogl #gl{display:none}.nogl #stage{background:url(molecule.webp) right 5vw center/38vw auto no-repeat,var(--st2)}
+.nogl #gl{display:none}.nogl #stage{background:url(assets/images/molecule.webp) right 5vw center/38vw auto no-repeat,var(--st2)}
 #cap{position:absolute;right:40px;bottom:36px;left:calc(var(--l) + 28px);font-size:var(--m);line-height:1.45;color:var(--sts)}
 #cap span{display:block;max-width:44ch;margin-left:auto;text-align:right;text-wrap:balance}
 
@@ -206,7 +206,7 @@ nav a[aria-current=page]{color:var(--ink)}
 /* the portrait inside the card: the shoulders stay in, the head rises out of it */
 .me3d{position:absolute;left:0;right:0;bottom:0;height:114%;clip-path:inset(0 round 0 0 28px 28px);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .me3d canvas,#face canvas{position:absolute;left:50%;top:0;display:block}
-.nodots #face{background:url(portrait.webp) center/contain no-repeat}.nodots .me3d canvas,.nodots #face canvas{display:none}
+.nodots #face{background:url(assets/images/portrait.webp) center/contain no-repeat}.nodots .me3d canvas,.nodots #face canvas{display:none}
 .mono{display:grid;place-items:center;color:#fff;font:700 min(120px,9vw)/1 "Funnel Display",sans-serif;letter-spacing:-.06em}
 .shine{position:absolute;inset:0;border-radius:28px;background:radial-gradient(circle at var(--mx,30%) var(--my,15%),light-dark(#ffffffb0,#ffffff26),transparent 55%)}@supports not (color:light-dark(#000,#fff)){.shine{background:radial-gradient(circle at var(--mx,30%) var(--my,15%),#ffffffb0,transparent 55%)}:where(.night) .shine{background:radial-gradient(circle at var(--mx,30%) var(--my,15%),#ffffff26,transparent 55%)}}
 .name{position:absolute;left:-24px;bottom:28px;transform:translateZ(60px);background:var(--mist);color:var(--pine);border-radius:14px;padding:11px 17px;font-weight:500;line-height:1.35;font-size:var(--m);box-shadow:0 12px 26px -12px #061a15}
@@ -262,7 +262,7 @@ nav a{flex:1 1 0;flex-direction:column;gap:4px;height:54px;min-width:0;padding:0
 
 .logo{left:var(--gut);top:14px;font-size:21px}body:not(.airy) .logo{display:none}
 #hi{padding:0;display:grid;grid-template-columns:minmax(0,1fr);align-items:end}#hi .t{background:none;min-height:0;padding-top:43svh;padding-bottom:100px;gap:14px}
-.nogl #stage{background:url(molecule.webp) center 36svh/auto 24svh no-repeat,var(--st2)!important}
+.nogl #stage{background:url(assets/images/molecule.webp) center 36svh/auto 24svh no-repeat,var(--st2)!important}
 .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}
 #proj{min-height:0}.try{padding:16px;margin-inline:-4px}.hit{grid-template-columns:auto minmax(0,1fr);padding:11px 12px}.hit svg{display:none}.aa i{width:100%;height:28px}.aa{gap:2px}.seq{gap:4px}.seq button{grid-template-rows:48px 46px 48px}.seq b{font-size:17px;border-radius:9px}
 .band{padding-block:56px}.works{padding-top:0}.gain,.cards{grid-template-columns:minmax(0,1fr)}.cards{gap:12px}.proj,.proj:nth-child(n){grid-column:auto;height:clamp(280px,42vw,340px);padding:22px}.proj img{height:66%}.proj .go{left:22px;top:22px}
@@ -301,7 +301,7 @@ footer .acts{align-items:center}
 @media(min-width:2200px) and (min-height:1200px){body{--z:1.2}.t,nav,.tools,.logo,#cap,footer,.list,.band{zoom:var(--z);--gut:calc(4vw/var(--z))}.band{padding-inline:max(var(--gut),calc(50vw/var(--z) - 660px))}#hero .t{max-width:calc(41vw/var(--z))}.list{width:calc(62vw/var(--z) - 40px)}.ttl{font-size:clamp(36px,calc(3.85vw/var(--z)),72px)}.card{width:min(460px,20vw,44svh)}}
 @media(min-width:3000px) and (min-height:1600px){body{--z:1.65}.card{width:min(640px,20vw,44svh)}}
 </style>
-<noscript><style>nav,.tools,.works,.acts,#next,#cap,#face{display:none!important}#stage{background:url(molecule.webp) right 5vw center/38vw auto no-repeat,var(--st2)!important}@media(max-width:900px) and (orientation:portrait),(max-width:700px){#stage{background:url(molecule.webp) center 36svh/auto 24svh no-repeat,var(--st2)!important}}.plain{display:grid;gap:18px}.plain ul{margin:0;padding-left:20px;display:grid;gap:12px}</style></noscript>
+<noscript><style>nav,.tools,.works,.acts,#next,#cap,#face{display:none!important}#stage{background:url(assets/images/molecule.webp) right 5vw center/38vw auto no-repeat,var(--st2)!important}@media(max-width:900px) and (orientation:portrait),(max-width:700px){#stage{background:url(assets/images/molecule.webp) center 36svh/auto 24svh no-repeat,var(--st2)!important}}.plain{display:grid;gap:18px}.plain ul{margin:0;padding-left:20px;display:grid;gap:12px}</style></noscript>
 </head>
 <body data-view="home">
 <a class="skip" id="skip" href="#main" data-zh="跳到內容">Skip to content</a>
@@ -370,8 +370,8 @@ footer .acts{align-items:center}
 
 <dialog id="dlg" aria-labelledby="dlgT"><header><h3 id="dlgT" data-zh="快速解答">Quick answers</h3><button id="close" aria-label="Close" data-zl="關閉"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><p class="soft" data-zh="由 Juan 預先準備，並非 AI 聊天。">Prepared answers, not an AI chat.</p><div class="qs" id="qs"></div></dialog>
 
-<script src="atoms.js"></script>
-<script src="epitopes.js"></script>
+<script src="assets/data/atoms.js"></script>
+<script src="assets/data/epitopes.js"></script>
 <script>// if a data file does not arrive, the page still works, with the still picture of the molecule
 if(typeof MOL=="undefined")window.MOL={n:0,res:[],data:""};if(typeof EPI=="undefined")window.EPI=[]</script>
 <script>
@@ -393,7 +393,7 @@ const PUBS=[
 {key:'yuune2023cyberbullying',full:'Yuune, Juan Peter Timothy and Taju, S. W.',s:'Sistem Identifikasi Cyberbullying',t:'Dan Analisis Kualitas Konten YouTube menggunakan Single-Layer Neural Network',a:['JPT Yuune','SW Taju'],j:'Prosiding CORISINDO',y:2023,k:['first'],url:'https://stmikpontianak.org/ojs/index.php/corisindo/article/view/47',code:'https://github.com/juanpeter-yuune/Sistem-Identifikasi-Komentar-Bullying-di-Youtube',
  d:['My undergraduate project, written in Indonesian: detecting cyberbullying in YouTube comments. I collected the data, trained the network and built the web system.','我的大學專題，以印尼文撰寫：偵測 YouTube 留言中的網路霸凌。資料收集、模型訓練與網頁系統皆由我完成。']}];
 const authors=p=>p.a.map(a=>a=='JPT Yuune'?`<b>${a}</b>`:a).join(', ');
-const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',THUMB=p=>p.shape?`<img src="${p.id}.webp" alt="" loading="lazy">`:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg>';
+const ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',THUMB=p=>p.shape?`<img src="assets/images/${p.id}.webp" alt="" loading="lazy">`:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg>';
 const COPY=['Copy BibTeX','複製 BibTeX'],READ=['Read the paper','閱讀論文'];
 const copy=async(b,s)=>{const o=b.innerHTML;if(b.dataset.busy)return;b.dataset.busy=1;try{await navigator.clipboard.writeText(s);b.textContent=L(['Copied','已複製'])}catch{b.textContent=L(['Copy was blocked','無法複製'])}setTimeout(()=>{b.innerHTML=o;delete b.dataset.busy},1600)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cite]');if(!b)return;const p=PUBS[b.dataset.cite];
@@ -524,7 +524,7 @@ desk:['My desk, built from the same atoms. Drag to turn it, and choose an object
  peptides:['Seven peptides that share one mutation, in gold.','七段胜肽帶有同一個突變，以金色標示。'],membrane:['A receptor in the cell membrane, with a cytokine above it in gold.','細胞膜中的受體，上方金色的是細胞激素。'],slabs:['One panel for each paper. Point at a paper to light its panel.','每篇論文一塊面板，指向論文即可點亮。'],plates:['One layer for each step. Choose a step to light its layer.','每個步驟一層，選擇步驟即可點亮。']};
 const cap=()=>{const c=view=='contact'?0:CAP[SITE.get().shape];document.querySelector('#cap span').textContent=c?L(c):''};
 const NAME=[['Home','首頁'],['Research','研究'],['Papers','論文'],['Work','工程'],['About','關於'],['Contact','聯絡']];
-const extra=()=>{$('cards').innerHTML=PUBS.slice(0,4).map((p,i)=>`<a class="proj" href="#${p.id}"><img src="${p.id}.webp" alt="" loading="lazy"><span class="go">${ARROW}</span><h3>${p.s}</h3><p>${L(LINE[i])}</p></a>`).join('')};
+const extra=()=>{$('cards').innerHTML=PUBS.slice(0,4).map((p,i)=>`<a class="proj" href="#${p.id}"><img src="assets/images/${p.id}.webp" alt="" loading="lazy"><span class="go">${ARROW}</span><h3>${p.s}</h3><p>${L(LINE[i])}</p></a>`).join('')};
 function chrome(){cap();document.title=view=='home'?'Juan Peter Timothy Yuune':(proj&&view=='research'?PUBS[proj-1].s:L(NAME[TABS.indexOf(view)]))+' | Juan Yuune';const n=(TABS.indexOf(view)+1)%6;$('next').hash=TABS[n];$('next').innerHTML=`<span>${L(['Next','下一頁'])}: ${L(NAME[n])}</span>${ARROW}`;
  const a=document.querySelector('nav [aria-current]');if(a){$('pill').style.width=a.offsetWidth+'px';$('pill').style.transform=`translateX(${a.offsetLeft}px)`}}
 addEventListener('resize',()=>chrome());
@@ -557,7 +557,7 @@ if(!SITE.still)addEventListener('pointermove',e=>{if(view!='about')return;const 
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous"></script>
-<script src="scene.js"></script>
-<script src="portrait.js"></script>
+<script src="assets/js/scene.js"></script>
+<script src="assets/js/portrait.js"></script>
 </body>
 </html>

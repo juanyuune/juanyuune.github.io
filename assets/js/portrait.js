@@ -2,7 +2,7 @@
 // Night: glowing dots on dark green. Day: emerald ink dots on light. A soft gold light follows the pointer.
 (()=>{const box=document.getElementById('face'),card=document.querySelector('.tilt .shine'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches,lite=!fine||innerWidth<701||(navigator.connection&&navigator.connection.saveData),still=SITE.still;
 const fail=e=>{document.documentElement.classList.add('nodots');if(e)console.error(e)};
-const s=document.createElement('script');s.src=lite?'dots-small.js':'dots.js';s.onerror=()=>fail();s.onload=()=>{try{start()}catch(e){fail(e)}};document.head.append(s);
+const s=document.createElement('script');s.src=lite?'assets/data/dots-small.js':'assets/data/dots.js';s.onerror=()=>fail();s.onload=()=>{try{start()}catch(e){fail(e)}};document.head.append(s);
 function start(){
 const T=THREE,raw=Uint8Array.from(atob(DOTS),c=>c.charCodeAt(0)),N=raw.length/11|0,v=new DataView(raw.buffer);window.DOTS=0;
 const pos=new Float32Array(N*3),dir=new Float32Array(N*2),tone=new Float32Array(N*2),rnd=new Float32Array(N),room=new Float32Array(N);
